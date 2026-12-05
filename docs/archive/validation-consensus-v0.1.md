@@ -13,6 +13,8 @@ description: "截至2026-07-26的设计共识文档，定义Validation的MVP边�
 
 # Harness Builder Validation 设计共识与 MVP 范围
 
+> **归档说明**：本文为 2026-07 至 2026-08 历史讨论稿，其全部有效共识已收敛并吸收进 [product-plan-v2.0.md](../product-plan-v2.0.md) 与 [design/validation-mvp.md](../design/validation-mvp.md)，保留于 `archive/` 供查阅历史样例、交互文案与演进背景。
+
 > [!abstract]
 > 本文集中记录截至 2026-07-26 关于 Harness Builder Validation 的讨论结论、MVP 边界、用户协作方式、改进方案产出、工具方向和未决问题。它是后续继续讨论和形成产品规格的主入口；单项长期决策仍由 `docs/adr/` 下的 ADR 保存，领域术语由根目录 `CONTEXT.md` 保存。
 

@@ -1,19 +1,20 @@
 ---
-title: Harness Builder 领域术语
+title: CodeHarnesser（原 Harness Builder）领域术语
 created: 2026-07-25
-updated: 2026-08-01
+updated: 2026-12-06
 version: 持续演进
 tags:
   - 词元无限
   - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Guide"
-description: "Harness Builder 项目的领域语言定义文档，界定MVP能力边界与质量保障评估术语含义，供项目讨论与设计对齐时查阅使用。"
+description: "CodeHarnesser（原 Harness Builder）项目的领域语言定义文档，界定 MVP 能力边界、质量保障评估术语以及 v2.0 目标态演进术语，供项目讨论与设计对齐时查阅使用。"
 ---
 
-# Harness Builder
+# CodeHarnesser（原 Harness Builder）
 
-Harness Builder 面向既有代码库提供项目级 AI Coding 质量保障现状评估与改进建议。本文件只定义项目讨论中使用的领域语言。
+CodeHarnesser（历史文档与 ADR 中亦称 Harness Builder / Harness Agent）面向既有代码库提供项目级 AI Coding 质量保障评估、工程控制与自进化 Harness 体系。本文件只定义项目讨论中使用的领域语言。
 
 当前 MVP 通过 Harness Agent 静态扫描代码库、校准现状、解释专家建议并交付 `Validation 改进方案`。它不安装工具、不生成或修改工程配置、不修改业务代码、不执行项目命令、不触发 Coding Agent，也不等待或判断后续实施结果。客户是否采纳、何时实施以及使用什么方式实施，完全由客户自行决定。
 
@@ -224,3 +225,35 @@ _Avoid_: Hook、Hard Gate、Sensor 执行
 **Trigger Intent**：
 Validation 改进方案中对某项 Validation 建议未来在什么事件、范围和治理强度下运行的说明；它不等于已经生成 Hook、CI 或其他平台配置。
 _Avoid_: Hook 配置、CI 配置、固定平台格式
+
+## Target-State Language（目标态演进术语，非 MVP 承诺）
+
+以下术语用于 CodeHarnesser v2.0 目标态架构（Phase 2–4）讨论，详见 [product-plan-v2.0.md](product-plan-v2.0.md)、[design/architecture-and-runtime.md](design/architecture-and-runtime.md) 与 [design/runtime-self-evolution.md](design/runtime-self-evolution.md)；它们不属于当前 MVP 承诺范围。
+
+**Guardrails（执行护栏）**：
+与前置引导（Guides）和后验验证（Sensors & Gates）并列的执行期硬边界机制，用于在代码修改或命令执行发生前拦截不可逆的高风险动作（如 `restricted_paths`、权限控制、沙箱隔离、`command_guardrails`）。
+_Avoid_: 软提示词规范、事后代码扫描、主观风格建议
+
+**独立验证（Independent Verification）**：
+在独立于代码生成 Coding Agent 的受保护环境或 CI 中执行的交付准入校验，用于防止编写代码的 Agent 自行充当最终裁判（如删改测试断言、静默加 suppression 或虚报通过）；与开发期用于快速纠偏的“Agent 本地自检”严格区分。
+_Avoid_: Agent 口头完成声明、仅本地运行且无复核的检查
+
+**变更版本绑定验证（Version-Bound Sensor Report）**：
+每一份 `Sensor Report` 必须显式绑定当前被测代码变更快照（commit 或 diff）及执行来源；代码一旦发生二次修改，旧验证绿灯自动失效，不得沿用作为新变更的通过依据。
+_Avoid_: 跨改动复用旧绿灯、无版本标识的通用通过结论
+
+**双轨运行轨迹（Dual-Track Execution & Reasoning Trace）**：
+运行时反思采集的两类互补过程数据，包含客观工程动作序列（执行链 / Action Trace）与宿主可获取的思考摘要、计划、意图说明和纠偏日志（思维/决策链 / Reasoning Trajectory），用于发现单看最终测试结果无法暴露的假健康、过度摩擦与规则腐化。
+_Avoid_: 仅记录最终成败日志、强假设所有模型暴露底层原始 CoT
+
+**运行时反思（Runtime Reflection）**：
+在任务进行时（In-Flight）实时感测 Harness 失灵与异常摩擦信号（仅做记录、补充加载已有 Guide 或升级人工，严禁中途修改正式规则），并在任务结束后（Post-Task）由独立视角综合轨迹、独立验证结果与人工 Review 反馈进行根因诊断的机制。
+_Avoid_: 执行期模型自动改写正式规则、仅靠人工主观事后总结
+
+**Harness 健壮度（Harness Robustness）**：
+衡量一套项目级 Harness 在真实任务运行中是否达到设计预期的四维评估口径，包括规则覆盖与命中度、护栏防绕过强度、反馈信噪比与流程摩擦、以及设计预期一致性。
+_Avoid_: 静态工具安装数量、单一成熟度总分
+
+**演进提案与反向减熵（Evolution Proposal & De-bloat）**：
+基于运行时健壮度诊断生成的可审查候选改进，既涵盖补齐缺口、加固护栏与调优规则，也涵盖主动识别并提议废弃零命中、高误报或过期冗余规则的反向瘦身动作；需经多任务对照评测（Eval）与 `Harness Maintainer` 审核后版本化生效。
+_Avoid_: 只加不减的规则堆砌、未经对照验证直接全仓生效

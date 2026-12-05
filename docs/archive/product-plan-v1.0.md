@@ -5,6 +5,8 @@ description: "产品整体规划v1.0，阐述Harness Builder的定位、六大�
 ---
 # Harness Builder — 面向遗留代码库治理的 AI Coding Harness 生成器
 
+> **归档说明**：本文为 2026-05 历史版本，已由新版总规划 [product-plan-v2.0.md](../product-plan-v2.0.md) 及 [design/](../design/architecture-and-runtime.md) 专题设计取代，保留于 `archive/` 仅作演进脉络回溯与细节参考。
+
 > 核心目标：帮助企业把隐性工程约束转化为可执行、可验证、可持续演进的 AI Coding Harness。  
 > 文档版本：产品整体规划 v1.0  
 > 文档性质：产品定位、目标态架构与能力规划说明。
