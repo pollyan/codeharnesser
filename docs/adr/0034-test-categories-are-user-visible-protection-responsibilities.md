@@ -6,8 +6,7 @@ status: superseded
 version: 3
 superseded_by: ADR-0037
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "历史决策记录，已被 ADR-0037 取代：曾尝试用保护职责命名替代行业测试名称，因增加学习成本而废止。适用于追溯术语决策演变的历史材料。"

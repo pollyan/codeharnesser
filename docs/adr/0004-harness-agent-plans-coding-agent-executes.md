@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "架构决策记录，划分计划生成与执行环境的责任边界及授权方式，已被移出MVP保留为长期规划候选，属历史决策材料。"

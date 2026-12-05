@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：改进方案可建议 Coding Agent 定向修正本次任务引入的 Lint 问题，禁用批量修复与 suppression 绕过。适用于 Agent 编码修复边界。"

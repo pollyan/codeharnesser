@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：Code Health MVP 收敛为面向新增或修改代码的高置信度 Lint 检查，不含 Formatter、复杂度治理等。适用于界定 Code Health 范围。"

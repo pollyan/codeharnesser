@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：Build 优先级仅指扫描顺序，作为轻量现状观察而非深度建设，不安装工具或改造流水线。适用于理解 Build 阶段的产品边界。"

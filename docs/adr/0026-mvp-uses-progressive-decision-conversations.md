@@ -5,8 +5,7 @@ updated: 2026-08-01
 status: accepted
 version: 5
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：MVP 在对话中分两个主题闭环完成现状确认与建议交付，不建重型专家工作台。适用于了解评估对话的交互流程与信息组织。"

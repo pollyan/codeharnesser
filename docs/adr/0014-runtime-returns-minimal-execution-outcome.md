@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "定义 Runtime 向 Harness Agent 返回的目标级最小 Execution Outcome 合同，不包含内部执行细节；已被 ADR-0039 移出 MVP，供历史决策参考。"

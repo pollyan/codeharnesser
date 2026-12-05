@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "架构决策记录，规定未经静态证据验证的用户能力声明保持未知评估状态，不得视为已建立能力，供评估设计时遵循。"

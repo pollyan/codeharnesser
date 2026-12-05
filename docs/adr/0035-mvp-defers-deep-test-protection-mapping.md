@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：说明重点模块到测试内容的深度静态映射因成本与准确性风险不进入 MVP，仅做分层分类评估。适用于查阅测试扫描能力范围的历史界定。"

@@ -5,8 +5,7 @@ updated: 2026-08-01
 status: accepted
 version: 4
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "规定 Harness Builder 的 Validation 建议必须完整包含现状、证据、边界与验收条件，采纳与否由客户决定，适用于建议生成规范查阅。"

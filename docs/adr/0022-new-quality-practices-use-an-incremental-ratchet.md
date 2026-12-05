@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：新质量实践统一采用存量不追责、增量不恶化的 Ratchet 原则，横跨各质量领域。适用于制定质量建议时的范围策略。"

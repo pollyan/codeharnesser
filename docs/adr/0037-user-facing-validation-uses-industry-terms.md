@@ -6,8 +6,7 @@ status: accepted
 version: 2
 supersedes: ADR-0034
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：用户交互直接使用单元测试、Lint、Build 等行业通用名称并解释其作用与边界，废止自造分类词。适用于查阅 Harness Builder 术语使用规范。"

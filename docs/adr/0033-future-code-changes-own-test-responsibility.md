@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：建议未来 Coding Agent 修改代码时对新增或修改行为承担测试责任，按变更性质决定测试类型，MVP 不建设施。适用于查阅增量测试责任的设计约定。"

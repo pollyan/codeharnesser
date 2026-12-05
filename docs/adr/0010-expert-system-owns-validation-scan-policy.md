@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "决定扫描目录、规则与算法由 Harness Builder 专家系统自主维护，用户仅参与结果校准与信息补充，用于了解扫描阶段人机分工的正式决策。"

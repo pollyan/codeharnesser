@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "决策建议顶层Agent规则文件只写最小指令，具体策略与命令分层由validation.md、项目配置和工具配置维护。"

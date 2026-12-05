@@ -4,8 +4,7 @@ created: 2026-07-25
 status: proposed
 version: 后续能力，MVP 不实现
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "架构决策记录，说明成熟度评估不属于MVP，未来如加入只能依据静态扫描证据，不得推断运行覆盖率或实际质量效果，属候选约束。"

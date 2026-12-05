@@ -5,8 +5,6 @@ created: 2026-12-06
 updated: 2026-12-06
 version: v2.0
 tags:
-  - 词元无限
-  - 产品/InfHarness
   - 产品/CodeHarnesser
   - 产品规划
 description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背景、产品定位、目标客群与价值、我们对 Coding Harness 的整体框架理解、演进路线及专题子文档导航。"

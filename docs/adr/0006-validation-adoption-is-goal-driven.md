@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "已移出MVP的历史决策：Validation执行以批准目标为依据并在Execution Envelope内调整，越界须重新进入Human Gate。"

@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "界定 Harness-Relevant Validation 为传统工程手段与 AI Coding 风险控制中可直接静态评估的相关子集，防止产品扩张为完整质量治理，用于范围界定决策查阅。"

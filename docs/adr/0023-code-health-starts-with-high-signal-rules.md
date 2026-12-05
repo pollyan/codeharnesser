@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：新引入 Code Health 工具时默认推荐高置信、低误报的最小规则集合，不默认建议主观风格或强制重构规则。适用于规则推荐策略。"

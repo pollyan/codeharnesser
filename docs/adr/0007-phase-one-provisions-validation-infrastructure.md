@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "限定一期实施范围为 Validation Infrastructure，不含大规模补写测试；已被 ADR-0039 移出 MVP 保留为长期规划候选，适用于历史边界决策查阅。"

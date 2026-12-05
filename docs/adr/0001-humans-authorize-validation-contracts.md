@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Reference"
 description: "Harness Builder的架构决策记录，界定人工批准与Runtime自动执行的边界；已被移出MVP，属长期规划候选的历史材料，供规划参考。"

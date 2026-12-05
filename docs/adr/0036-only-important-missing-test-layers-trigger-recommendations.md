@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：规定测试分层现状的判定类别，不把未发现某类测试视为缺陷，仅对重要且缺失的层给出建设建议。适用于查阅测试建议触发条件的设计。"

@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "决定一期同时生成 Agent 顶层指令、validation.md 与 sensors.yaml 三层互补触发资产，各层信息归属单一，已被 ADR-0039 移出 MVP，供历史规划参考。"

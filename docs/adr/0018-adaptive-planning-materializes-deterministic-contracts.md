@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "历史决策：规划阶段灵活复用 Recipe，批准后收敛为可重复执行的 Validation Contract。已被 ADR-0039 移出 MVP，仅作长期候选，参考时需注意。"

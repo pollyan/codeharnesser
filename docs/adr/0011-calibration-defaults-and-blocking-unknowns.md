@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "规定扫描结果默认可继续生成建议，非关键 Unknown 可保留，关键边界或证据冲突升级为 Blocking Unknown 暂停判断，适用于扫描交互流程设计参考。"

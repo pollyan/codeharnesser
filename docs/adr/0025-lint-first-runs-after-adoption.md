@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：初始诊断只静态检查 Lint 配置与声明，不运行命令，不据此宣称检查已生效。适用于理解初始诊断结论的能力边界。"

@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "规定同目标低风险建议组成 Adoption Bundle 供整体授权，高影响变更须独立展示；已被 ADR-0039 移出 MVP，作为历史规划候选保留查阅。"

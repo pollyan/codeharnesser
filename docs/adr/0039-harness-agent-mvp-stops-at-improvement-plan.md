@@ -5,8 +5,7 @@ updated: 2026-08-01
 status: accepted
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：界定 MVP 职责止于静态扫描、现状校准与交付 Markdown 改进方案，不安装工具、不执行实施，多项早期 ADR 移出 MVP。适用于确认产品边界。"

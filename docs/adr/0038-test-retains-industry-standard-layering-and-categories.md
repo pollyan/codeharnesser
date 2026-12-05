@@ -4,8 +4,7 @@ created: 2026-07-26
 status: accepted
 version: 1
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：保留测试分层与分类组织现状扫描与建议，直接采用行业通用名称，术语重叠时说明实际范围而不造新词。适用于查阅测试分层呈现方式约定。"

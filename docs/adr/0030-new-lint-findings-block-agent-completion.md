@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "决策建议新增Lint问题作为Agent Completion Blocker，阻止宣称完成，MVP不执行Lint，供设计质量约束时参考。"

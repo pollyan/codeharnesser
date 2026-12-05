@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 4
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：规定 Harness Builder 的 Test 评估以分层与分类策略为先，不以工具安装判断，MVP 不建测试设施。适用于查阅测试评估范围与 MVP 边界约定。"

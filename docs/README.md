@@ -34,4 +34,3 @@
 ## 说明
 
 - 历史文档与 ADR 中出现的 `[[...]]` 形式为 Obsidian 双链，在普通仓库浏览中不可点击；指向 `docs/adr/…` 的对应 [adr/](adr/) 下同名文件，指向 `CONTEXT` 的对应 [CONTEXT.md](CONTEXT.md)。
-- 历史文档与 ADR 开头 frontmatter 里的 `tags` 保持原样。

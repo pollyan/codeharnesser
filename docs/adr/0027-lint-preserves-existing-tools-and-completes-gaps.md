@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：已有 Lint 采用保留并补齐原则，不默认替换升级或统一多模块工具，必要时形成独立高影响建议。适用于 Lint 建议生成策略。"

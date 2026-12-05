@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "规定基础设施建议只能表述为已准备，不得宣称测试覆盖或质量保障已建立，Harness Agent 不创建或运行测试，用于建议表述规范查阅。"

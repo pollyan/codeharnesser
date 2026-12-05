@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Decision Record"
 description: "架构决策：不强制每个代码库新增独立测试策略文件，简单项目并入 validation.md，复杂项目可用独立 test-strategy.md。适用于查阅测试策略文档形态的设计建议。"

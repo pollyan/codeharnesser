@@ -4,8 +4,6 @@ created: 2026-07-25
 updated: 2026-12-06
 version: 持续演进
 tags:
-  - 词元无限
-  - 产品/InfHarness
   - 产品/CodeHarnesser
   - 产品规划
 type: "Guide"

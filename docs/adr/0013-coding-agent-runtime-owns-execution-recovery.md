@@ -7,8 +7,7 @@ scope: long-term-roadmap
 deferred_by: ADR-0039
 version: 3
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "规定授权后执行、重试与回滚由 Coding Agent Runtime 负责，Harness Agent 不建第二套恢复引擎；已被 ADR-0039 移出 MVP，作历史规划候选保留。"

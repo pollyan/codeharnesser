@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：Validation Recipe 不做固定规则映射，由 Harness Agent 结合代码库证据判断适用性。适用于理解 Recipe 复用与建议生成边界。"

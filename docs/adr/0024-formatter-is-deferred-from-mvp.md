@@ -4,8 +4,7 @@ created: 2026-07-26
 status: accepted
 version: 1
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：MVP 不主动推荐或配置 Formatter，已有使用仅记录现状，未来可作为 Code Health 可选增强。适用于确认 Formatter 边界。"

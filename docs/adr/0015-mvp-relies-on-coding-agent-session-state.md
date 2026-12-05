@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "ADR（架构决策记录）"
 description: "决定 MVP 不为待确认问题建持久化状态机，仅在会话与改进方案中记录 Pending 与未知状态，用于了解第一版复杂度取舍及已知风险。"

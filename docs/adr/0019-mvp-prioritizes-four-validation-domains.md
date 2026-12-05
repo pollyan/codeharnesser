@@ -5,8 +5,7 @@ updated: 2026-07-26
 status: accepted
 version: 2
 tags:
-  - 词元无限
-  - 产品/InfHarness
+  - 产品/CodeHarnesser
   - 产品规划
 type: "Architecture Decision Record"
 description: "正式决策：MVP 第一优先级深度评估四类质量领域，其余三领域保留为第二优先级。适用于确认产品能力范围与优先级安排。"
