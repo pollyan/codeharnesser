@@ -100,9 +100,11 @@ MVP 第一优先级深度评估四类领域，其余三类（`Security & Supply 
 | 优先领域 | 核心策略与决策边界 |
 |---|---|
 | **1. Build & Type Safety** | 轻量 `Baseline Validation Observation`（ADR-0020）：静态识别 build/compile/typecheck 入口并对齐事实，不作为 Gate，不无依据建议改造构建体系。 |
-| **2. Code Health** | 聚焦面向新增/修改代码的**高置信度、低误报最小规则集 Lint**（ADR-0021/0023），按风险类别解释而不要求逐条勾选规则编号；**Formatter 退出 MVP 主动建设**（已有仅记录，ADR-0024）；遵循 **Preserve-and-Complete**（保留已有工具并补齐缺口，替换/跨模块统一单列高影响建议，ADR-0027）与 **Incremental Quality Ratchet**（存量不追责、增量不恶化，按 `工具原生 new-code/baseline → 修改行 → 修改文件 → 全量 advisory` 如实说明粒度，无法隔离增量时不建议设 Blocking Gate，ADR-0022）；诊断期不运行 Lint（ADR-0025）；方案可建议未来 Coding Agent 做 **Task-Scoped Lint Repair**（禁用批量 `--fix` 与静默 suppression，ADR-0028）并将新引入问题作为 **Agent Completion Blocker**（ADR-0030）。 |
+| **2. Code Health** | 聚焦面向新增/修改代码的**高置信度、低误报最小规则集 Lint**（ADR-0021/0023），按风险类别解释而不要求逐条勾选规则编号；**Formatter 退出 MVP 主动建设**（已有仅记录，ADR-0024）；遵循 **Preserve-and-Complete**（保留已有工具并补齐缺口，替换/跨模块统一单列高影响建议，ADR-0027）与 **Incremental Quality Ratchet**（冻结存量不追责、零容忍新增违规、随修复逐步收紧基线，按 `工具原生 new-code/baseline → 修改行 → 修改文件 → 全量 advisory` 如实说明粒度，无法隔离增量时不建议设 Blocking Gate，ADR-0022）；诊断期不运行 Lint（ADR-0025）；方案可建议未来 Coding Agent 做 **Task-Scoped Lint Repair**（禁用批量 `--fix` 与静默 suppression，ADR-0028）并将新引入问题作为 **Agent Completion Blocker**（ADR-0030）。 |
 | **3. Test** | **策略优先（Strategy-First）**而非框架安装导向（ADR-0031）：保留单元测试、组件测试、集成测试、API 测试、契约测试、端到端测试等行业分层分类（ADR-0038），按 `已建立 / 部分建立 / 未发现 / 待验证 / 不适用` 判定现状，**仅对重要且缺失/部分建立的层产生建议**（ADR-0036）；区分 `Test Infrastructure`、`Layer-level Test Content Signals` 与 `Test Layer Binding`，MVP 暂不做重点模块到测试代码的深度静态映射（ADR-0035）；不建议一次补齐遗留测试，而是先建基础能力，再以 **Forward Test Responsibility** 让后续变更承担测试责任（ADR-0033）；文档形态自适应（简单项目并入 `validation.md`，复杂项目拆出 `test-strategy.md`，ADR-0032）。 |
-| **4. Architecture** | 静态识别现有分层规则、依赖方向、模块边界与检查工具（ArchUnit / dependency-cruiser / import-linter 等），围绕遏制 AI 加速下的架构腐化提出增量守卫建议。 |
+| **4. Architecture** | 静态识别现有分层规则、依赖方向、模块边界与检查工具（ArchUnit / dependency-cruiser / import-linter 等），围绕遏制 AI 加速下的架构腐化提出**单调收缩式存量债务棘轮**守卫建议（冻结现有架构违规基线、阻断新增越界依赖、随存量修复自动收紧基线）。 |
+
+> **实证依据**：Scale AI（SWE-Bench Pro, 2025）与 ByteDance（Multi-SWE-bench, NeurIPS 2025）表明复杂多文件修改与架构/语义缺陷仍是前沿模型的主要瓶颈；ICSME-SCAM 2026 对 GitHub Top-100 仓库体检显示 62% 的规则文件将 Lint 职责错误塞进自然语言文档，印证 Code Health 必须由确定性工具承担而非写入提示词。
 
 ---
 
@@ -119,9 +121,11 @@ MVP 第一优先级深度评估四类领域，其余三类（`Security & Supply 
 ### 6.2 三类实施场景与三类后续候选资产
 - **三类实施场景**：`Repo-local`（仓库内确定性较强）、`Semantic`（需业务语义与人工确认）、`Platform`（依赖企业 CI、SonarQube、远程环境与管理员权限，输出明确 Handoff）。涉及共享 CI、强制 Gate、外部平台、Secret、管理员权限或跨团队 `Governance Scope` 的建议必须作为 `High-Impact Recommendation` 单独标明。
 - **三类后续候选资产（MVP 不创建，仅说明建议职责）**：
-  1. **Agent 顶层指令文件**（最小化原则，ADR-0029）；
+  1. **Agent 顶层指令文件**（最小化原则，ADR-0029，建议控制在 150 行以内）：不复述工具可自动检查的 Lint/格式规则；建议内置**“文档与现存代码冲突时以代码为准并汇报差异”**的冲突仲裁条款（及必要的刻意迁移覆写声明）；面向特定子模块的规则优先建议按**目录路径自动挂载**（而非堆积依赖模型主动点开的被动文档），并优先采用直接指令与简短正反代码示例，少用纯否定禁令或复杂条件从句；
   2. **`validation.md`（及按需拆分的 `test-strategy.md`）**（人与 Agent 共享的策略与现状说明）；
   3. **`sensors.yaml`**（机器可读的标准命令、适用范围与平台无关的 `Trigger Intent`）。
+
+> **实证依据**：ETH Zurich（2026，438 任务）证实朴素自动生成的冗长上下文文件非但无助于提升解决率，反增 10%–22% 推理开销；ICLR 2025（*Curse of Instructions*）证实并发指令超阈值后遵循率陡降；MSR 2026 揭示 50% 开源规范文件从未更新导致文档腐化，而 ICSE JAWs 2026 证实精简维护的 `AGENTS.md` 可将中位任务耗时缩短 28.64%、输出 Token 减少 16.58%。
 
 ### 6.3 内部知识引擎：Open-World Recipe Model（ADR-0017）
 Validation Recipe 是版本化、可审查的专家经验参考库，而非封闭式规则映射表。模型结合代码库证据按 `完整适配 / 部分适配 / 没有适配` 灵活复用、组合、调整或定制方案；定制建议必须明确说明与成熟模式的偏离、不确定性与新增风险。
