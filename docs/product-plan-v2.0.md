@@ -57,13 +57,13 @@ description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背�
 
 ### 3.1 服务角色与价值主张
 
-| 角色 | 角色关系 | 核心痛点 | CodeHarnesser 带来的价值 |
-|---|---|---|---|
+| 角色                                                           | 角色关系          | 核心痛点                                          | CodeHarnesser 带来的价值                                                 |
+| ------------------------------------------------------------ | ------------- | --------------------------------------------- | ------------------------------------------------------------------- |
 | **Harness Maintainer**<br>（Tech Lead / 架构师 / 资深开发 / 工程效能负责人） | 直接用户与长期 Owner | 重复人工 Review 与救火；规范落在人脑和文档里 AI 不遵守；担心经验被工具“掏空” | **成为团队工程标准、风险护栏与验收口径的定义者和掌权者**：用体系能力管住团队与多 Agent 产能，掌握规则与进化提案的最终审批权 |
-| **一线开发者**<br>（含普通开发与资深 AI 使用者） | 日常使用者与受益者 | 新手不知如何让 AI 守规范、漏验证；资深开发者反感被强制切换工具和走僵化流程 | **抬高下限，不压上限**：新手获得默认上下文与工作流脚手架；资深开发者保留顺手的原生 Agent，直接复用组织上下文与验证基建 |
-| **FDE / 方案 / 客户成功团队** | 现场冷启动赋能角色 | 每个客户现场都要手工摸底代码库、反复写规则，交付成本高且难交接 | 以标准化的只读扫描与可交接改进方案快速完成冷启动、试点对齐与交接 |
-| **研发负责人 / CTO / 质量与安全负责人** | 决策与治理相关方 | AI 写得越快越不敢合并；“代码生成率”高但返工和质量风险难控 | 遏制 AI 加速下的系统腐化，获得可追溯、独立可信的验证证据与可持续的端到端交付质量 |
-| **AI Coding 工具平台方** | 产品线协同方 | 通用编码助手难以深入复杂企业遗留代码库，缺乏差异化壁垒 | 补齐企业遗留仓库治理与项目级自进化能力，从“编码助手”升级为“企业 AI Coding 平台” |
+| **一线开发者**<br>（含普通开发与资深 AI 使用者）                               | 日常使用者与受益者     | 新手不知如何让 AI 守规范、漏验证；资深开发者反感被强制切换工具和走僵化流程       | **抬高下限，不压上限**：新手获得默认上下文与工作流脚手架；资深开发者保留顺手的原生 Agent，直接复用组织上下文与验证基建    |
+| **FDE / 方案 / 客户成功团队**                                        | 现场冷启动赋能角色     | 每个客户现场都要手工摸底代码库、反复写规则，交付成本高且难交接               | 以标准化的只读扫描与可交接改进方案快速完成冷启动、试点对齐与交接                                    |
+| **研发负责人 / CTO / 质量与安全负责人**                                   | 决策与治理相关方      | AI 写得越快越不敢合并；“代码生成率”高但返工和质量风险难控               | 遏制 AI 加速下的系统腐化，获得可追溯、独立可信的验证证据与可持续的端到端交付质量                          |
+| **AI Coding 工具平台方**                                          | 产品线协同方        | 通用编码助手难以深入复杂企业遗留代码库，缺乏差异化壁垒                   | 补齐企业遗留仓库治理与项目级自进化能力，从“编码助手”升级为“企业 AI Coding 平台”                     |
 
 ### 3.2 核心价值闭环（从 0→1 到 1→N）
 
@@ -107,9 +107,9 @@ description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背�
 
 | 模块 | 解决的核心问题 | 深入子文档 |
 |---|---|---|
-| **Scanner & Analyzer** | 看清复杂老仓库里有什么、缺什么、哪些信息未证实 | [validation-mvp.md](design/validation-mvp.md) |
-| **Guides & Guardrails** | 把隐性团队经验与高危边界变成 AI 可读取的前置引导和硬护栏 | [architecture-and-runtime.md](design/architecture-and-runtime.md) |
-| **Sensors & Verification** | 用客观工具与独立环境证明改动真的没破坏代码库 | [architecture-and-runtime.md](design/architecture-and-runtime.md) / [validation-mvp.md](design/validation-mvp.md) |
+| **Scanner & Analyzer** | 看清复杂老仓库里有什么、缺什么、哪些信息未证实 | [mvp-spec.md](design/mvp-spec.md) |
+| **Guides & Guardrails** | 把隐性团队经验与高危边界变成 AI 可读取的前置引导和硬护栏 | [architecture-and-runtime.md](design/architecture-and-runtime.md) / [mvp-spec.md](design/mvp-spec.md) |
+| **Sensors & Verification** | 用客观工具与独立环境证明改动真的没破坏代码库 | [architecture-and-runtime.md](design/architecture-and-runtime.md) / [mvp-spec.md](design/mvp-spec.md) |
 | **Harness Mapping & Workflow** | 按任务风险动态装配约束，给新手默认脚手架、给高手留自由度 | [architecture-and-runtime.md](design/architecture-and-runtime.md) |
 | **Runtime Reflection & Self-Evolution** | 在真实任务运行中检验 Harness 是否健壮、有无漏洞或过度摩擦，并受控进化 | [runtime-self-evolution.md](design/runtime-self-evolution.md) |
 | **Bottleneck & Evolution** | 围绕真实交付瓶颈排定补齐顺序，用运行趋势衡量长期收益 | [architecture-and-runtime.md](design/architecture-and-runtime.md) / [runtime-self-evolution.md](design/runtime-self-evolution.md) |
@@ -122,9 +122,9 @@ description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背�
 
 | 阶段 | 产品形态与范围 | 核心目标 | 关键边界 / 里程碑 |
 |---|---|---|---|
-| **Phase 1（当前 MVP）**<br>存量诊断与改进方案 | **独立 Skill**<br>单仓库只读 | 聚焦 Validation 领域，完成静态扫描、渐进校准与可交接的 Markdown《Validation 改进方案》交付 | **零工程变更（ADR-0039）**：不装工具、不改配置、不跑命令、不触发实施；先用 Python 与 Java/Maven 真实老仓库跑通验证 |
-| **Phase 2**<br>受控落地与开放运行闭环 | **Skill / 插件 + 交接包**<br>单仓库运行态 | 逐类验证低依赖检查的受控实施；任务状态脱离单次会话持久化；落地确定性契约锁定、默认 `Workflow Toolkit` 脚手架与绑定代码版本的独立验证 | 新手与资深开发者均可顺畅接入；高风险底线无法被模型静默绕过 |
-| **Phase 3**<br>运行时反思与自进化闭环 | **插件 + CI 集成**<br>单项目持续进化 | 采集执行链与思维/决策链双轨轨迹；落地任务中异常感测 + 任务后四维健壮度诊断；跑通对照评测、人工审批与冗余减熵的受控进化闭环 | 真实多任务数据证明同类返工与 Review 缺陷下降，且规则体系不膨胀 |
+| **Phase 1（当前 MVP）**<br>专业向导式建制 + 复用标准验证 | **跨宿主标准 Skill**<br>单仓库 · 严肃软件项目 | 先经专项行业调研沉淀 TS/Node.js + Python 配方库；通过 5 阶段小步向导（≤1 小时）融合项目现状、团队规范与最佳实践，落盘渐进式披露规范体系（`AGENTS.md` 索引 + 专题约束）并复用开源测试/Lint/CI 实践 | **对齐 ADR-0001 & ADR-0002**：绝不自造私有验证引擎或独立 CLI；100% 行业原生资产随 Git 共享；默认不擅自装包（用户确认后可受控代配基础配置） |
+| **Phase 2**<br>多栈扩展与任务契约深化 | **Skill + CI/平台深度协同**<br>单仓库增强 | 扩展 Java / Go 等技术栈与按路径自动挂载规则；深化架构单调收缩基线、任务级契约锁定与可选 `Workflow Toolkit` 默认脚手架 | 新手与资深开发者均可顺畅接入；高风险底线无法被模型静默绕过 |
+| **Phase 3**<br>运行时反思与自进化闭环 | **Skill / Hook + CI 集成**<br>单项目持续进化 | 采集执行链与思维/决策链双轨轨迹；落地任务中早期异常感测 + 任务后四维健壮度诊断；跑通对照评测、人工审批与模型升级触发的减熵剪枝闭环 | 真实多任务数据证明同类返工与 Review 缺陷下降，且规则体系不膨胀 |
 | **Phase 4**<br>跨项目复用与组织治理 | **跨项目 Pattern Library → 按需团队治理** | 当多团队出现重复配置瓶颈时，上浮跨项目共享资产库、脱敏经验迁移与跨项目审计追溯 | 复用收益覆盖治理成本，新项目冷启动成本显著降低 |
 
 ---
@@ -137,8 +137,8 @@ description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背�
    详述三层生命周期解耦、`Guides / Guardrails / Sensors` 三层治理落地、`Harness Mapping` 确定性锁定、`Workflow Toolkit` 与多形态开放执行、独立验证与版本绑定、资产契约及运行期红线。
 2. **[runtime-self-evolution.md](design/runtime-self-evolution.md)** — **运行时反思与自进化闭环设计**  
    详述双轨轨迹观察（执行链 + 思维/决策链）、任务进行时感测与任务后归因分工、Harness 健壮度四维诊断模型、演进提案（补强与减熵）、对照评测及五条防失控红线。
-3. **[validation-mvp.md](design/validation-mvp.md)** — **当期 MVP 详细规格（Validation 静态评估与改进方案）**  
-   完整定义当前一期（ADR-0039）的零变更边界、`Harness-Relevant Validation` 公式、两阶段扫描与证据/Unknown 纪律、渐进式双闭环交互、四大优先领域策略、改进方案交付规格、Open-World Recipe 与近期验证切片。
+3. **[mvp-spec.md](design/mvp-spec.md)** — **当期 MVP 详细规格（专业向导式 Skill 闭环）**  
+   完整定义重启版一期（[ADR-0001](adr/0001-mvp-skill-first-end-to-end-loop.md) · [ADR-0002](adr/0002-reuse-native-verification-and-cicd.md)）的 5 阶段专家向导、行业最佳实践调研配方库、渐进式披露规范文档体系、100% 复用开源工具与既有 CI/CD 的验证闭环及业务验收标准。
 4. **基础索引与决策依据**  
    - 领域术语词典：[CONTEXT.md](CONTEXT.md)  
-   - 原子架构决策记录（39 份 ADR）：[adr/index.md](adr/index.md)
+   - 新项目架构决策记录：[adr/README.md](adr/README.md)（历史 Validation 专项 ADR 已归档至 [archive/legacy-adr/index.md](archive/legacy-adr/index.md)）

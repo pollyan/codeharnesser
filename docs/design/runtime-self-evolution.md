@@ -14,7 +14,7 @@ description: "CodeHarnesser 专题子文档 2：定义运行时执行链与思�
 # CodeHarnesser 运行时反思与自进化闭环设计
 
 > **上级总规划**：[product-plan-v2.0.md](../product-plan-v2.0.md)  
-> **兄弟专题**：[目标态架构与核心运行机制](architecture-and-runtime.md) · [当期 MVP 规格：Validation 静态评估与改进方案](validation-mvp.md)  
+> **兄弟专题**：[目标态架构与核心运行机制](architecture-and-runtime.md) · [当期 MVP 详细规格](mvp-spec.md)  
 > **演进定位**：本专题对应路线图中的 **Phase 3 核心演进引擎**，使 CodeHarnesser 从“静态建好的工程约束”升级为“能在真实任务中自我检验健壮度、持续变强且不会越用越臃肿的自进化 Harness”。
 
 ---

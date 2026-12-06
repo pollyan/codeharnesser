@@ -1,5 +1,7 @@
 <!-- okf-navigation:start -->
-# adr
+# legacy-adr（历史归档）
+
+> **归档说明**：本目录收录早期原型阶段（2026-07 至 08）围绕 Validation 单项沉淀的 39 份历史 ADR，保留用于回溯设计直觉与边界思考，**不自动作为 CodeHarnesser 重启后的现行约束**。新项目的正式 ADR 请见 [../../adr/README.md](../../adr/README.md)。
 
 本目录按现有业务或主题归属维护；按以下说明选择资料，再回读原文。
 

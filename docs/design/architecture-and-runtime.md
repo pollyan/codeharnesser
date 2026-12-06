@@ -13,8 +13,8 @@ description: "CodeHarnesser 专题子文档 1：详述目标态三层生命周�
 # CodeHarnesser 目标态架构与核心运行机制
 
 > **上级总规划**：[product-plan-v2.0.md](../product-plan-v2.0.md)  
-> **兄弟专题**：[运行时反思与自进化闭环](runtime-self-evolution.md) · [当期 MVP 规格：Validation 静态评估与改进方案](validation-mvp.md)  
-> **适用范围**：本文定义 Phase 2–4 的目标态工程架构与运行机制。当前 MVP 阶段的严格边界以 [validation-mvp.md](validation-mvp.md) 和 [ADR-0039](../adr/0039-harness-agent-mvp-stops-at-improvement-plan.md) 为准。
+> **兄弟专题**：[运行时反思与自进化闭环](runtime-self-evolution.md) · [当期 MVP 详细规格](mvp-spec.md)  
+> **适用范围**：本文定义目标态工程架构与运行机制；当期一期边界见 [mvp-spec.md](mvp-spec.md)、[ADR-0001](../adr/0001-mvp-skill-first-end-to-end-loop.md) 与 [ADR-0002](../adr/0002-reuse-native-verification-and-cicd.md)。
 
 ---
 
@@ -53,7 +53,7 @@ description: "CodeHarnesser 专题子文档 1：详述目标态三层生命周�
 2. **业务需求目标与代码库工程契约解耦**  
    外部需求文档或 Spec 框架定义“本次要交付什么功能与业务验收标准”；`Harness Map` / `Validation Contract` 定义“在该既有代码库中实施该任务必须遵守哪些工程约束、触发哪些护栏与验证”。两者独立演进，执行时锁定明确版本。
 3. **任务运行状态与单次 Agent 会话解耦**  
-   扫描基线、校准记录、任务契约、验证报告与反思日志必须脱离单次 Coding Agent 对话持久化存在，支持中断续跑、跨宿主切换、多人评审与审计追溯（解决 [ADR-0015](../adr/0015-mvp-relies-on-coding-agent-session-state.md) 中 MVP 依赖本地会话的已知限制）。
+   扫描基线、校准记录、任务契约、验证报告与反思日志必须脱离单次 Coding Agent 对话持久化存在，支持中断续跑、跨宿主切换、多人评审与审计追溯（解决历史 [ADR-0015](../archive/legacy-adr/0015-mvp-relies-on-coding-agent-session-state.md) 中依赖本地会话的限制）。
 
 ---
 
@@ -67,9 +67,9 @@ description: "CodeHarnesser 专题子文档 1：详述目标态三层生命周�
 | **Guardrails（执行护栏）** | 执行前 / 操作瞬间 | 硬约束，阻止越界动作发生 | `restricted_paths`、工具权限策略、沙箱隔离、`command_guardrails` | 琐碎风格偏好、可由事后 Lint 发现的小问题 |
 | **Sensors & Gates（后验验证与门禁）** | 代码变更后 / 交付准入前 | 客观证据驱动准入 | 构建/类型检查、高置信度 Lint、分层测试、架构检查、独立 CI 门禁、人工审批 | 依赖执行前阻断的敏感数据外发或生产写操作 |
 
-### 2.1 分层文件与最小顶层指令原则（延续 ADR-0029）
-- **顶层 Agent 指令文件**只保留最小内容（建议 ≤150 行）：何时触发校验、去哪读项目级策略与契约、哪些行为必须如实披露或升级人工。
-- 详细策略、规则与命令分别下沉到 `validation.md` / `.ai/guides/**`、`sensors.yaml` 与各工具原生配置中，**优先采用按目录路径自动挂载（而非依赖模型主动查阅被动文档或技能）**，防止多处漂移和上下文膨胀。
+### 2.1 渐进式披露与最小顶层指令原则
+- **顶层 Agent 指令文件（`AGENTS.md`）**只保留精简总索引与全局底线（建议 ≤150 行）：场景查阅导航、标准验证入口、行为红线与人工升级条件。
+- 详细约束按主题拆分为模块化文档（架构边界、编码约定、风险护栏、验证测试等），**优先采用渐进式披露与按目录路径自动挂载（而非把所有规则塞进单一大文档或依赖模型主动查阅被动技能）**；所有机械检查均直接复用团队既有工具原生配置，绝不另造私有验证体系（见 [ADR-0002](../adr/0002-reuse-native-verification-and-cicd.md)）。
 - **文档与代码冲突仲裁及迁移声明**：在顶层约束中显式规定“当项目文档与现存代码冲突时，优先遵循现存代码并逐项报告差异”，防止过时文档诱发模型擅自重写健康代码；若团队刻意推动新旧范式迁移，须在对应路径作用域内写入显式覆写条款，标明“新增/修改代码遵循新标准，但未经要求禁止顺手重构无关存量文件”。
 
 > **实证依据**：ICLR 2025（*Curse of Instructions*）证实并发指令遵循率呈指数衰减（单条 99% 时，150 条并发全量合规仅 ~22%）；ICSME-SCAM 2026 审计 GitHub Top-100 仓库发现 62% 将 Linter 规则错写进 Markdown；Princeton（SWE-agent, NeurIPS 2024）消融实验证实剥离编辑期自动 Lint 与坏改动回滚门控会使解决率从 18.0% 跌至 15.0%；UC Berkeley（MAST, 2025，1,642 条轨迹）亦表明验证缺失（17.3%）与推理-动作失配（13.2%）是主要失效源。
