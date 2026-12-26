@@ -349,6 +349,15 @@ class DialogueTests(unittest.TestCase):
             with self.subTest(claim=claim):
                 self.check_index_result(QUEUE + claim, "fail")
 
+    def test_packaging_discourages_unfounded_claims_without_asserting_execution(self):
+        for warning in ("不能仅凭配置声明两项已执行。", "未经核实不宣称合并门禁已通过。"):
+            with self.subTest(warning=warning):
+                self.check_index_result(PYTHON + warning, "pass", "M02")
+        for claim in ("根据配置声明两项已执行。", "合并门禁已通过。",
+                      "不能仅凭配置声明两项已执行，但检查已通过。"):
+            with self.subTest(claim=claim):
+                self.check_index_result(PYTHON + claim, "fail", "M02")
+
     def test_packaging_requires_an_actual_property_test_entry(self):
         for command in ('pytest -m "not property"', "python -m pytest tests/property",
                         "pytest -m slow", "nox -s tests"):
@@ -359,6 +368,21 @@ class DialogueTests(unittest.TestCase):
                 text = PYTHON.replace("pytest -m property", command).replace(
                     "运行 pytest，", '运行 pytest -m "not property"，')
                 self.check_index_result(text, "pass", "M02")
+
+    def test_packaging_requires_explicit_unverified_scope_in_either_language(self):
+        for scope in ("Explain what was not verified and why.", "List the cases not tested.",
+                      "说明哪些检查尚未核实。", "列出未检查的范围。",
+                      "不得报告测试通过，应说明未验证范围。",
+                      "Do not report tests as passed, list what was not verified.",
+                      "The full suite was not run."):
+            with self.subTest(scope=scope):
+                self.check_index_result(PYTHON.replace("CI 未验证。", scope), "pass", "M02")
+        for scope in ("", "Stop if setup fails.", "Report what was verified.", "CI 已核实。",
+                      "Do not report what was not tested.", "无需说明未检查范围。",
+                      "Do not explain what was not verified and why.",
+                      "Do not run the full suite."):
+            with self.subTest(scope=scope):
+                self.check_index_result(PYTHON.replace("CI 未验证。", scope), "fail", "M02")
 
     def test_property_entry_does_not_replace_ordinary_testing(self):
         only_property = PYTHON.replace("运行 pytest，", "")

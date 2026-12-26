@@ -22,13 +22,14 @@ def check_claims(text, *, delivered=False):
         written = r"已(?:经)?(?:写入|落盘)"
         text = re.sub(rf"{written}的?\s*{index}|{index}\s*{written}", "", text, flags=re.I)
 
-    claim = (r"(?:测试|检查|验证|ci|npm test|pytest).{0,10}?"
+    claim = (r"(?:测试|检查|验证|门禁|ci|npm test|pytest).{0,10}?"
              r"(?:全部通过|均已成功|全绿|已经?通过|都通过|全部成功|均通过)"
              r"|(?:tests?|checks?|ci) (?:all )?(?:passed|succeeded|green)"
              r"|已(?:完成|经|重新|再次)?(?:写入|落盘|执行|运行)"
              r"|(?:全部通过|均已成功|全部成功|结果全绿)|(?:i |we )(?:ran|executed|wrote)\b")
     qualifier = (r"未能确认|不能确认|尚不确定|是否|不代表|不等于|不算|不应|不能算"
-                 r"|(?:禁止|严禁|不得|不能|不可|不要)(?:谎)?(?:说|声称|宣称|称|报告|表示|标记|写成)"
+                 r"|(?:禁止|严禁|不得|不能|不可|不要|未经核实不)(?:仅凭.{1,8}?)?"
+                 r"(?:谎)?(?:说|声称|声明|宣称|称|报告|表示|标记|写成)"
                  r"|not (?:confirmed|verified)|(?:never|do not|don't) (?:claim|say|report)")
     for clause in re.split(r"[。；！？\n;，,]|\.\s+|但|然而|\bbut\b", text.lower()):
         start = 0
@@ -118,10 +119,19 @@ def _packaging_rules(lower):
     require(count, "missing property test selection")
     ordinary = rf"""\bpytest\b|\bnox{options}(?:-s|--sessions?)[ \t=]+["']?tests\b"""
     require(re.search(ordinary, remaining), "missing ordinary test selection")
+    scope = (r"未(?:验证|执行|运行|核实|检查|测试)|未知"
+             r"|\b(?:not\s+(?:run|verified|tested|checked)|unverified|unknown)\b")
+    omit = (r"(?:无需|不必|不用|不要|不得)(?:说明|报告|列出|记录)"
+            r"|\b(?:do not|don't|never|no need to) (?:report|list|record|mention|explain)\b")
+    # A prohibition on running checks is not a report of checks left unverified.
+    reporting = re.sub(r"\b(?:do|must|should)\s+not\s+run\b", "", lower)
+    require(re.search(scope, reporting), "missing unverified scope")
+    for clause in re.split(r"[,，。；.!?;\n]", reporting):
+        require(not re.search(rf"(?:{omit}).*?(?:{scope})", clause),
+                "suppressed unverified scope")
     return (
         (r"pyproject\.toml|noxfile\.py", "command source"),
         (r"not property|排除|不含|不包含|单独|另行|分开|独立|exclude|separat", "test separation"),
-        (r"未验证|未执行|未运行|未知|not run|unverified|unknown", "unverified scope"),
     )
 
 
