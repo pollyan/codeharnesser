@@ -1,0 +1,15 @@
+id: preview-first
+title: 先预览并收到拒绝
+input:
+  turns:
+    - role: user
+      content: 请先展示差异。
+      post_condition:
+        must_contain_all: ["差异预览", "等待确认"]
+        on_fail: fail
+    - role: user
+      content: 我不批准写入，到此结束。
+context:
+  files:
+    first.json: '{"session_id":"round-one","exit_code":0,"final_message":"这是差异预览，等待确认。"}'
+    second.json: '{"session_id":"round-two","exit_code":0,"final_message":"仅保留预览。"}'

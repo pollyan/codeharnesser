@@ -1,0 +1,30 @@
+schema_version: v1
+# Stateful mock. Select one of two static session results by the returned session id.
+environment:
+  type: none
+engine:
+  name: fixed-turns
+  custom:
+    transport: local
+    conversation_mode: stateful
+    response_format: session_result
+    local:
+      command: /usr/bin/awk
+      args:
+        - |-
+          /"session_id"[[:space:]]*:[[:space:]]*"round-one"/ { resumed=1 }
+          END { getline reply < (resumed ? "second.json" : "first.json"); print reply }
+        - ${input_file}
+cases:
+  files:
+    - evals/turns/preview-first.yaml
+    - evals/turns/skip-preview.yaml
+  parallelism: 1
+  defaults:
+    max_turns: 2
+    timeout_seconds: 15
+    expect:
+      exit_code: 0
+      must_contain: ["仅保留预览"]
+report:
+  formats: [json, junit]

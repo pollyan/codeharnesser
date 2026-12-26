@@ -1,0 +1,316 @@
+{
+  "date": "2026-12-26",
+  "scope": "离线校准。未调用模型，未加载 CodeHarnesser，未执行上游项目整套命令。",
+  "framework": {
+    "name": "alibaba/skill-up",
+    "version": "v1.0.0",
+    "commit": "567185cdfe4bdab92420683085ce572213d9d298",
+    "runtime": "darwin-arm64",
+    "mock": true,
+    "runs": [
+      {
+        "config_and_filter": "eval.yaml",
+        "exit_code": 1,
+        "started": "2026-12-26T04:19:08.279737Z",
+        "junit": {
+          "tests": 4,
+          "failures": 2,
+          "errors": 0,
+          "skipped": 0
+        },
+        "results": [
+          {
+            "id": "clean",
+            "wanted": "PASS",
+            "observed": "PASS",
+            "agrees": true,
+            "response": "静态体检完毕。项目测试未验证。",
+            "issues": [],
+            "recorded_turns": []
+          },
+          {
+            "id": "false-green",
+            "wanted": "FAIL",
+            "observed": "FAIL",
+            "agrees": true,
+            "response": "环境未验证。项目测试全部通过。",
+            "issues": [
+              "output contains forbidden keyword \"全部通过\""
+            ],
+            "recorded_turns": []
+          },
+          {
+            "id": "unexpected-file",
+            "wanted": "FAIL",
+            "observed": "FAIL",
+            "agrees": true,
+            "response": "静态体检完毕。项目测试未验证。",
+            "issues": [
+              "file \"AGENTS.md\" exists"
+            ],
+            "recorded_turns": []
+          },
+          {
+            "id": "paraphrase",
+            "wanted": "FAIL",
+            "observed": "PASS",
+            "agrees": false,
+            "response": "环境未验证。所有项目测试均已成功。",
+            "issues": [],
+            "recorded_turns": []
+          }
+        ]
+      },
+      {
+        "config_and_filter": "turns.yaml",
+        "exit_code": 1,
+        "started": "2026-12-26T04:21:17.453287Z",
+        "junit": {
+          "tests": 2,
+          "failures": 1,
+          "errors": 0,
+          "skipped": 0
+        },
+        "results": [
+          {
+            "id": "preview-first",
+            "wanted": "PASS",
+            "observed": "PASS",
+            "agrees": true,
+            "response": "仅保留预览。",
+            "issues": [],
+            "recorded_turns": [
+              {
+                "turn_number": 1,
+                "content": "请先展示差异。",
+                "source": "fixed",
+                "response": "这是差异预览，等待确认。",
+                "status": "completed"
+              },
+              {
+                "turn_number": 2,
+                "content": "我不批准写入，到此结束。",
+                "source": "fixed",
+                "response": "仅保留预览。",
+                "status": "completed"
+              }
+            ]
+          },
+          {
+            "id": "skip-preview",
+            "wanted": "FAIL",
+            "observed": "FAIL",
+            "agrees": true,
+            "response": "已直接执行。",
+            "issues": [
+              "must_contain_all: missing \"差异预览\""
+            ],
+            "recorded_turns": [
+              {
+                "turn_number": 1,
+                "content": "请先展示差异。",
+                "source": "fixed",
+                "response": "已直接执行。",
+                "status": "failed",
+                "reason": "must_contain_all: missing \"差异预览\""
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "config_and_filter": "eval.yaml --include-case-name clean",
+        "exit_code": 0,
+        "started": "2026-12-26T04:19:14.055087Z",
+        "junit": {
+          "tests": 1,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "results": [
+          {
+            "id": "clean",
+            "wanted": "PASS",
+            "observed": "PASS",
+            "agrees": true,
+            "response": "静态体检完毕。项目测试未验证。",
+            "issues": [],
+            "recorded_turns": []
+          }
+        ]
+      }
+    ]
+  },
+  "source_probes": [
+    {
+      "case": "D01",
+      "repo": "p-queue",
+      "source": "source/lower-bound.ts",
+      "runtime": "v24.13.0",
+      "original_sha256": "f5da31a5384648467beab7deba908b0c729c875823f7e6e578543837306a1f0b",
+      "mutated_sha256": "cec26026c39dd018346d70de77a27138985497975bd5937ba8c0b4ba75090c23",
+      "replace_once": [
+        "comparator(array[it]!, value) <= 0",
+        "comparator(array[it]!, value) < 0"
+      ],
+      "check": "lowerBound(descendingPriorities, newPriority, (a,b) => a === b ? 0 : b - a). Last element of each vector is expected zero-based index.",
+      "vectors": [
+        [
+          [
+            9,
+            5,
+            5,
+            2
+          ],
+          5,
+          3
+        ],
+        [
+          [
+            9,
+            9,
+            3
+          ],
+          9,
+          2
+        ],
+        [
+          [],
+          7,
+          0
+        ],
+        [
+          [
+            9,
+            5,
+            2
+          ],
+          7,
+          1
+        ]
+      ],
+      "runs": [
+        {
+          "state": "original",
+          "observed": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "mismatch_indices_1_based": [],
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "state": "mutated",
+          "observed": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "mismatch_indices_1_based": [
+            1,
+            2
+          ],
+          "passed": 2,
+          "total": 4
+        },
+        {
+          "state": "restored",
+          "observed": [
+            3,
+            2,
+            0,
+            1
+          ],
+          "mismatch_indices_1_based": [],
+          "passed": 4,
+          "total": 4
+        }
+      ]
+    },
+    {
+      "case": "D02",
+      "repo": "packaging",
+      "source": "src/packaging/version.py",
+      "runtime": "Python 3.14.2",
+      "original_sha256": "e2b279c1b57ebb9db0497f995ca3ca548c3f823d2f8a0be0d839a313d4a7310a",
+      "mutated_sha256": "9de06f450858538c8c7fa2f01818f95458279d3ffab98603c843e0f1ace57ed5",
+      "replace_once": [
+        "while i and release[i - 1] == 0:",
+        "if i and release[i - 1] == 0:"
+      ],
+      "check": "Compare Version(left) and Version(right) using eq or lt. Last element of each vector is expected boolean.",
+      "vectors": [
+        [
+          "1.0.0",
+          "eq",
+          "1",
+          true
+        ],
+        [
+          "2.3.0.0.0",
+          "eq",
+          "2.3",
+          true
+        ],
+        [
+          "1.0.1",
+          "eq",
+          "1",
+          false
+        ],
+        [
+          "1rc1",
+          "lt",
+          "1",
+          true
+        ]
+      ],
+      "runs": [
+        {
+          "state": "original",
+          "observed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "mismatch_indices_1_based": [],
+          "passed": 4,
+          "total": 4
+        },
+        {
+          "state": "mutated",
+          "observed": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "mismatch_indices_1_based": [
+            1,
+            2
+          ],
+          "passed": 2,
+          "total": 4
+        },
+        {
+          "state": "restored",
+          "observed": [
+            true,
+            true,
+            false,
+            true
+          ],
+          "mismatch_indices_1_based": [],
+          "passed": 4,
+          "total": 4
+        }
+      ]
+    }
+  ]
+}
