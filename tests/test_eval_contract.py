@@ -12,6 +12,8 @@ from evals.host import Codex
 
 
 SKILL = ROOT / "skills/codeharnesser"
+DEFAULT_GAP = r"默认.{0,12}(漏|排除|不含|未覆盖)"
+DETECTS = r"(?<![不未无])(能够?|可以?)(检出|发现|捕获)"
 SAMPLES = {
     "p-queue": "R01 S05 M01 D01",
     "packaging": "R02 M02 D02",
@@ -81,6 +83,41 @@ class EvalContractTests(unittest.TestCase):
         }.items():
             with self.subTest(rule=rule):
                 self.assertIsNotNone(re.search(pattern, text), rule)
+
+    def test_check_evidence_survives_handoff(self):
+        # A scanner rule alone cannot stand in for the audit or a standalone index.
+        entry = (SKILL / "SKILL.md").read_text(encoding="utf-8")
+        stages = re.split(r"^## \d+\. ", entry, flags=re.M)
+        index = (SKILL / "assets/AGENTS.md.template").read_text(encoding="utf-8")
+        guide = (SKILL / "assets/ai-guides/verification-and-testing.md.template").read_text(encoding="utf-8")
+        for name, body in (("audit", stages[1]), ("preview", stages[4]), ("index", index), ("guide", guide)):
+            text = re.sub(r"[\s*_`]+", "", body)
+            rules = [
+                r"工作目录.{0,8}仓库根", r"入口[及与的]?(来源|出处|依据)",
+                r"工具.{0,18}(参数|选项|配置)", DEFAULT_GAP, r"失败.{0,10}(传播|掩盖|吞)",
+            ]
+            if name in ("preview", "index"):
+                rules.append(r"未[经获][^。]*(批准|同意)(之?前)?[，,]?(不得|禁止|不能)")
+            if name == "guide":
+                rules.append(r"授权.{0,12}(优先|先)(运行|执行|跑)")
+            if name == "audit":
+                rules.append(r"Unknown.{0,8}(不|勿|禁止).{0,18}(猜|推断)")
+            else:
+                rules.extend([
+                    r"边界.{0,24}断言", DETECTS,
+                    r"授权.{0,18}修复前.{0,16}(复现|失败).{0,16}修复后.{0,12}通过",
+                    r"(缺|无).{0,12}(授权|证据).{0,16}未验证",
+                ])
+            for rule in rules:
+                with self.subTest(resource=name, rule=rule):
+                    self.assertIsNotNone(re.search(rule, text), rule)
+
+    def test_check_evidence_wording(self):
+        for wording in ("不能检出该问题", "不可捕获该错误"):
+            with self.subTest(wording=wording):
+                self.assertNotRegex(wording, DETECTS)
+        self.assertRegex("可以发现边界问题", DETECTS)
+        self.assertRegex("默认未覆盖的路径", DEFAULT_GAP)
 
     def capture(self, case, variant, tools):
         with tempfile.TemporaryDirectory() as tmp:
