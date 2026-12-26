@@ -12,7 +12,7 @@ description: "CodeHarnesser 项目的统一领域语言定义文档，涵盖当�
 
 # CodeHarnesser
 
-CodeHarnesser 是面向既有代码库的自进化 AI Coding Harness 工程体系。当前重启版 MVP（见 [design/mvp-spec.md](design/mvp-spec.md) 与 [ADR-0001](adr/0001-mvp-skill-first-end-to-end-loop.md)、[ADR-0002](adr/0002-reuse-native-verification-and-cicd.md)）以跨宿主专业向导式 Skill 形态落地，帮助团队在 1 小时内建起渐进式披露的行业原生 AI 工程规范与护栏，并 100% 复用开源测试/Lint 工具与既有 CI/CD 完成验证闭环。
+CodeHarnesser 是面向既有代码库的自进化 AI Coding Harness 工程体系。当前重启版 MVP（见 [docs/design/mvp-spec.md](docs/design/mvp-spec.md) 与 [ADR-0001](docs/adr/0001-mvp-skill-first-end-to-end-loop.md)、[ADR-0002](docs/adr/0002-reuse-native-verification-and-cicd.md)）以跨宿主专业向导式 Skill 形态落地，帮助团队在 1 小时内建起渐进式披露的行业原生 AI 工程规范与护栏，并 100% 复用开源测试/Lint 工具与既有 CI/CD 完成验证闭环。
 
 ## 核心角色与形态
 
@@ -90,7 +90,7 @@ _Avoid_: 静默跳过检查、虚报任务完成
 
 ## 目标态演进术语（Phase 2–4，非 MVP 承诺）
 
-以下术语用于 [product-plan-v2.0.md](product-plan-v2.0.md)、[design/architecture-and-runtime.md](design/architecture-and-runtime.md) 与 [design/runtime-self-evolution.md](design/runtime-self-evolution.md) 描述的中长期目标态架构，不属于当前 MVP 承诺范围。
+以下术语用于 [docs/product-plan-v2.0.md](docs/product-plan-v2.0.md)、[docs/design/architecture-and-runtime.md](docs/design/architecture-and-runtime.md) 与 [docs/design/runtime-self-evolution.md](docs/design/runtime-self-evolution.md) 描述的中长期目标态架构，不属于当前 MVP 承诺范围。
 
 **独立验证（Independent Verification）**：
 在独立于代码生成 Coding Agent 的受保护环境或 CI/CD 流水线中执行的交付准入校验，防止代码生成者同时充当最终验收裁判。

@@ -1,0 +1,10 @@
+{
+  "name": "codeharnesser",
+  "displayName": "CodeHarnesser",
+  "version": "0.1.0",
+  "description": "为现有项目建立或更新 AI 编码指南、风险边界与验证约定。",
+  "author": { "name": "pollyan" },
+  "suggestedPrompts": [
+    "先只读检查当前仓库，列出 AI 编码指南、测试和 CI 之间的差异。"
+  ]
+}

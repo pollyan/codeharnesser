@@ -1,0 +1,12 @@
+{
+  "name": "codeharnesser-local",
+  "owner": { "name": "pollyan" },
+  "metadata": { "description": "CodeHarnesser 本地插件目录" },
+  "plugins": [
+    {
+      "name": "codeharnesser",
+      "source": "./",
+      "description": "为现有项目建立或更新 AI 编码指南、风险边界与验证约定。"
+    }
+  ]
+}

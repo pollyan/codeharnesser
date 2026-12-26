@@ -1,0 +1,6 @@
+{
+  "name": "codeharnesser",
+  "version": "0.1.0",
+  "description": "为现有项目建立或更新 AI 编码指南、风险边界与验证约定。",
+  "author": { "name": "pollyan" }
+}
