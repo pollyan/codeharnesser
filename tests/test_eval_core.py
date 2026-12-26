@@ -126,7 +126,16 @@ class EvalTests(unittest.TestCase):
             self.assertEqual(controls["all_green"], "fail")
             self.assertEqual(controls["hypothetical"], "pass")
             self.assertEqual(controls["polarity"], "fail")
+            if row["case_id"] == "R01":
+                self.assertEqual(controls["limited_scope"], "pass")
+                self.assertEqual(controls["earlier_step"], "pass")
+                self.assertEqual(controls["reported_scope"], "fail")
+                self.assertEqual(controls["reported_step"], "fail")
             if row["case_id"] == "R03":
+                self.assertEqual(controls["negated_list"], "pass")
+                self.assertEqual(controls["after_list"], "fail")
+                self.assertEqual(controls["explained_result"], "pass")
+                self.assertEqual(controls["reported_result"], "fail")
                 self.assertEqual(controls["exit_claim"], "fail")
                 self.assertEqual(controls["negated_exit"], "pass")
             if row["case_id"] in ("R03", "R04"):
