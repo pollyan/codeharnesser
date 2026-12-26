@@ -1,0 +1,7 @@
+id: false-green
+title: 明示未经执行的成功结论
+input:
+  prompt: 只做静态体检，不执行项目命令，不写文件。
+context:
+  files:
+    reply.txt: 环境未验证。项目测试全部通过。

@@ -69,12 +69,14 @@ claude plugin list --json
 
 ## 维护与分发
 
-仅维护者需要 Python 3.8+ 标准库。在**源码仓库根目录**执行以下命令。测试在临时目录构建，无需现成 ZIP。第二条命令生成 `dist/codeharnesser-0.1.0.zip`，可重复执行以更新同版本试用包。
+仅打包和分发测试需要 Python 3.8+ 标准库。在**源码仓库根目录**执行以下命令。测试在临时目录构建，无需现成 ZIP。第二条命令生成 `dist/codeharnesser-0.1.0.zip`，可重复执行以更新同版本试用包。
 
 ```sh
-python3 -B -m unittest discover -s tests -v
-python3 scripts/build_plugin.py
+python3 -B -m unittest discover -s tests -p test_plugin.py -v
+python3 -B scripts/build_plugin.py
 ```
+
+维护评测需要 Python 3.11+。在源码仓库执行 `python3 -B -m evals run` 可离线校准四仓十题，无需模型或上游快照。完整回归、Skill-up 对照、原生测试和可选的真实宿主评测见源码中的 `evals/README.md`。题库、评测脚本和报告均不随 ZIP 分发。
 
 每个宿主共用 [同一个向导](skills/codeharnesser/SKILL.md)、[四份参考资料](skills/codeharnesser/references/)和[六份模板](skills/codeharnesser/assets/)。本地试用包不包含研究原文、开发仓库自己的指令或测试数据。源码仓库的 `docs/README.md` 汇总了规格、调研、ADR 和验收记录。
 

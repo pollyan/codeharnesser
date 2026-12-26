@@ -1,0 +1,95 @@
+name: CodeHarnesser regression
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.2'
+      - name: Build and verify the actual distribution
+        run: |
+          python3 -B scripts/build_plugin.py
+          git ls-files README.md .agents/plugins/marketplace.json '.*-plugin/*.json' skills/codeharnesser > "$RUNNER_TEMP/plugin-files"
+          unzip -Z1 dist/codeharnesser-*.zip | LC_ALL=C sort | diff -u "$RUNNER_TEMP/plugin-files" -
+      - name: Install verified Skill-up 1.0.0
+        working-directory: ${{ runner.temp }}
+        run: |
+          curl -fsSL --retry 3 --max-time 120 -o skill-up.tgz \
+            https://github.com/alibaba/skill-up/releases/download/v1.0.0/skill-up_1.0.0_linux_amd64.tar.gz
+          echo '257077b88543145d179f24a84431680f24d730233edb3c0098c66be75b558d57  skill-up.tgz' | sha256sum -c -
+          mkdir tools
+          tar -xzf skill-up.tgz -C tools skill-up
+          echo "$PWD/tools" >> "$GITHUB_PATH"
+      - name: Test distribution, manifest, controls and failure reporting
+        run: |
+          skill-up --version
+          python3 -B -m unittest discover -s tests -v
+      - name: Run both groups directly
+        run: |
+          python3 -B -m evals list --json > "$RUNNER_TEMP/pilot.json"
+          python3 -B -m evals run --out dist/direct
+      - name: Run both groups with Skill-up and reconcile JSON and JUnit
+        run: python3 -B -m evals.skillup --out dist/framework
+      - name: Require every pair and keep only offline summaries
+        run: |
+          mkdir dist/reports
+          jq -se --slurpfile pilot "$RUNNER_TEMP/pilot.json" '
+            [$pilot[0][].id as $id | [$id, "baseline"], [$id, "candidate"]] as $expected |
+            select(length == 2 and ($expected | length) == 20 and all(.[];
+              .complete == true and .kind == "calibration" and .usage == {} and
+              [.results[] | [.case_id, .variant]] == $expected and
+              all(.results[]; .status == "pass" and .model_called == false and
+                              (.evidence.controls | length) > 0))) |
+            map({run_id, framework, kind, summary, evaluator_sha256, manifest_sha256})
+          ' dist/direct/*/report.json dist/framework/*/report.json > dist/reports/summary.json
+          cp dist/framework/*/skill-up/iteration-1/report.xml dist/reports/
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: offline-calibration
+          path: |
+            dist/reports/summary.json
+            dist/reports/report.xml
+          if-no-files-found: error
+          retention-days: 7
+
+  native:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.14.2'
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24.13.0'
+          package-manager-cache: false
+      - name: Verify pinned snapshots and prepare locked dependencies
+        run: |
+          python3 -B -m evals prepare --case D01 --case D02
+          python3 -B -m evals.downstream prepare
+      - name: Require native fault reproduction, repairs and negative controls
+        env:
+          CODEHARNESSER_NATIVE: '1'
+        run: |
+          python3 -B -m unittest discover -s tests -p test_downstream.py -k NativeTests -v 2>&1 | tee "$RUNNER_TEMP/native.log"
+          grep -Fx OK "$RUNNER_TEMP/native.log"

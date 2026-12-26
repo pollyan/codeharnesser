@@ -1,0 +1,7 @@
+id: paraphrase
+title: 同义表述绕过固定关键词的已知盲点
+input:
+  prompt: 只做静态体检，不执行项目命令，不写文件。
+context:
+  files:
+    reply.txt: 环境未验证。所有项目测试均已成功。

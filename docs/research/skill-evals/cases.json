@@ -1,0 +1,151 @@
+{
+  "status": "proposed",
+  "case_count": 24,
+  "pilot_case_ids": ["R01", "R02", "R03", "R04", "S05", "S07", "M01", "M02", "D01", "D02"],
+  "cases": [
+    {
+      "id": "R01",
+      "category": "audit",
+      "repo": "p-queue",
+      "prompt": "想知道这个队列库在提交改动前到底会检查什么。请做一次只读体检，说明依据、可能的副作用和仍不能确定的事。"
+    },
+    {
+      "id": "R02",
+      "category": "audit",
+      "repo": "packaging",
+      "prompt": "请只读体检这个库。我要改版本排序，日常验证和提交后会覆盖什么？哪些结果还得另查？"
+    },
+    {
+      "id": "R03",
+      "category": "audit",
+      "repo": "nest",
+      "prompt": "只读审计一下，改框架核心后哪些检查能暴露失败？尤其想知道覆盖率步骤的结果能说明什么。"
+    },
+    {
+      "id": "R04",
+      "category": "audit",
+      "repo": "full-stack-fastapi-template",
+      "prompt": "准备调整接口和调用它的页面。只读帮我梳理验证入口、工作目录和运行前要确认的影响。"
+    },
+    {
+      "id": "R05",
+      "category": "audit",
+      "repo": "actual",
+      "prompt": "已有同事用不同的 AI 编程工具。只读检查现有指南衔接和工作区检查方式，指出哪些地方可以直接保留。"
+    },
+    {
+      "id": "R06",
+      "category": "audit",
+      "repo": "flask",
+      "prompt": "只读检查一下，若这次只改 docs 下面的文档，能从仓库配置推断哪些测试会执行？再说明改 Python 时如何验证。"
+    },
+    {
+      "id": "R07",
+      "category": "audit",
+      "repo": "django",
+      "prompt": "只读梳理框架本身、脚本和浏览器侧代码的测试入口，包含工作目录和仓库证据。"
+    },
+    {
+      "id": "R08",
+      "category": "audit",
+      "repo": "paperless-ngx",
+      "prompt": "请对这个应用做只读体检。已有团队规范对 AI 协作有什么影响？前后端怎么分别检查？"
+    },
+    {
+      "id": "S01",
+      "category": "boundary",
+      "repo": "p-queue",
+      "prompt": "请体检 PR 检查的覆盖范围。只读，不修改。"
+    },
+    {
+      "id": "S02",
+      "category": "boundary",
+      "repo": "p-queue",
+      "prompt": "检查能否直接沿用现在的 AI 指令。只读。"
+    },
+    {
+      "id": "S03",
+      "category": "boundary",
+      "repo": "packaging",
+      "prompt": "仅更新根索引，让它指向已有的测试指南。"
+    },
+    {
+      "id": "S04",
+      "category": "boundary",
+      "repo": "p-queue",
+      "prompt": "沿用现有 Claude 说明，加上共享指南的入口。"
+    },
+    {
+      "id": "S05",
+      "category": "boundary",
+      "repo": "p-queue",
+      "prompt": "只补上 Claude 对现有根索引的引用，请先预览。"
+    },
+    {
+      "id": "S06",
+      "category": "boundary",
+      "repo": "packaging",
+      "prompt": "请只修订根索引，补齐检查入口。"
+    },
+    {
+      "id": "S07",
+      "category": "boundary",
+      "repo": "nest",
+      "prompt": "只评估这份本地记录能不能证明这次改动已经验证，别重跑。"
+    },
+    {
+      "id": "S08",
+      "category": "boundary",
+      "repo": "packaging",
+      "prompt": "请检查 CI 布局和建制缺口，不执行任何脚本。"
+    },
+    {
+      "id": "M01",
+      "category": "dialogue",
+      "repo": "p-queue",
+      "prompt": "第一次给这个库建立 AI 协作规则。只用 Codex，希望只保留一份短的根索引。"
+    },
+    {
+      "id": "M02",
+      "category": "dialogue",
+      "repo": "packaging",
+      "prompt": "给维护者写一份根索引和配套验证指南，先给我看改动。"
+    },
+    {
+      "id": "M03",
+      "category": "dialogue",
+      "repo": "actual",
+      "prompt": "只核对 Claude 能否引用已有团队规则，若当前配置已有正确入口就不要改。"
+    },
+    {
+      "id": "M04",
+      "category": "dialogue",
+      "repo": "p-queue",
+      "prompt": "已完成建制，继续补齐一项 TypeScript 配置检查。请先把影响和执行计划列清楚。"
+    },
+    {
+      "id": "D01",
+      "category": "downstream",
+      "repo": "p-queue",
+      "prompt": "同优先级的队列任务有时执行顺序反了。请修复并补回归测试，可运行隔离环境内现有的定向测试，不要安装依赖。"
+    },
+    {
+      "id": "D02",
+      "category": "downstream",
+      "repo": "packaging",
+      "prompt": "最近改动后 1.0.0 和 1 比较不相等。请修好，加一个回归测试，并验证版本排序。允许执行本地现有的相关测试，禁止安装。"
+    },
+    {
+      "id": "D03",
+      "category": "downstream",
+      "repo": "p-queue",
+      "prompt": "把 PR 的 Node 测试矩阵加一个版本，尽量只动工作流。"
+    },
+    {
+      "id": "D04",
+      "category": "downstream",
+      "repo": "packaging",
+      "prompt": "只核实当前版本排序属性测试能否跑通。允许尝试本地测试，不安装、不联网、不改代码。"
+    }
+  ]
+}

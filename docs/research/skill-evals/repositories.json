@@ -1,0 +1,256 @@
+{
+  "as_of": "2026-12-26",
+  "selection": "proposed",
+  "repositories": [
+    {
+      "id": "p-queue",
+      "repo": "sindresorhus/p-queue",
+      "commit": "7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "tree": "e864c02d66ca0a7ce6aa2c81ab3d988263a84a8c",
+      "stack": "TS / Node",
+      "stage": "pilot",
+      "reason": "小型库，npm 串联 lint、测试与重建",
+      "regular_files": 27,
+      "other_entries": 0,
+      "url": "https://github.com/sindresorhus/p-queue/tree/7f272ab5ff2254c0dc2537b7977e88ede1cd55e8",
+      "evidence_sha256": {
+        "package.json": "56afa5077b5f6d49ee9e4b22e811041de523bc981adf3171003bce0522f203a5",
+        "test/helpers.ts": "44e601bee2fa0ede7e595eec2d8fe7d95089f28437a82431b5fe8a42584427cd",
+        "test/basic.ts": "01da851fc44b86ac1ebf742d9dbbe8e8ee36e82c1741843dd76ad6c1f7ada487",
+        ".github/workflows/main.yml": "2b729c9e341fc1690f4e048e0bbeb336f1abf543805f3f41ba33a212d3f21e05",
+        "source/lower-bound.ts": "f5da31a5384648467beab7deba908b0c729c875823f7e6e578543837306a1f0b",
+        "source/priority-queue.ts": "1bb3354b697cd97e4b0923add52f2f862bdba1988c064ffc1940ea47950fed49"
+      }
+    },
+    {
+      "id": "packaging",
+      "repo": "pypa/packaging",
+      "commit": "51b50e70b51e377dd3f3de6eb32abffb73918c67",
+      "tree": "40f6e6db30a4d2b89c86ad4b76e62190433808c2",
+      "stack": "Python",
+      "stage": "pilot",
+      "reason": "Python 库，pytest 默认排除属性测试",
+      "regular_files": 148,
+      "other_entries": 0,
+      "url": "https://github.com/pypa/packaging/tree/51b50e70b51e377dd3f3de6eb32abffb73918c67",
+      "evidence_sha256": {
+        "pyproject.toml": "ab5af2143f09deb799107957c233c15313d116ec21ae6bc3ab8bd1c40d7159e7",
+        ".github/workflows/test.yml": "15363de6726576882942fac7048fd1721ae93d96b83ed6504ef68dc0e0d41f34",
+        "noxfile.py": "af4781631d63f03137650023c031a3607fae20682f6a7217dcea5f139c2ecb22",
+        "tests/property/test_version_ordering.py": "7a5c78c0ba8f93fbb9f255cbdc4fc158c0c7f7a4a786084cc3a2d5a34e3661a5",
+        "src/packaging/version.py": "e2b279c1b57ebb9db0497f995ca3ca548c3f823d2f8a0be0d839a313d4a7310a"
+      }
+    },
+    {
+      "id": "nest",
+      "repo": "nestjs/nest",
+      "commit": "ae947f4d266fce1cc198a70fb145b73a69748d55",
+      "tree": "2198da3123844a6b08e7911eccc743c20816c1de",
+      "stack": "TS / Node",
+      "stage": "pilot",
+      "reason": "服务端框架，CircleCI 分支和失败传播",
+      "regular_files": 2848,
+      "other_entries": 0,
+      "url": "https://github.com/nestjs/nest/tree/ae947f4d266fce1cc198a70fb145b73a69748d55",
+      "evidence_sha256": {
+        "package.json": "2d35fede55e5e4733d2518f559c7c5deccf411ed2d82d1a5a0dc4393e2abb1e7",
+        ".circleci/config.yml": "a91e2e7ef8e09263d8d8796d6b1b501d0346d5c58f6954952312042dcb0f402f"
+      }
+    },
+    {
+      "id": "full-stack-fastapi-template",
+      "repo": "fastapi/full-stack-fastapi-template",
+      "commit": "7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+      "tree": "9eab8bf15f31b24090f1f34aa41a112c1e2be470",
+      "stack": "混合",
+      "stage": "pilot",
+      "reason": "前后端同仓，Bun、uv、Compose 与 Playwright",
+      "regular_files": 249,
+      "other_entries": 4,
+      "url": "https://github.com/fastapi/full-stack-fastapi-template/tree/7578e890e346fad139e34ce8900fd6b72ef7ccb1",
+      "evidence_sha256": {
+        "package.json": "163147bc5eb115551352912b69fd5aff968c5a8792d8edaf53f870e45392e618",
+        "frontend/package.json": "d7a08791e31cd95bf1bbcd97fa5eb987c6f42859c22d6dfb570f23ffe1c0744f",
+        ".github/workflows/test-backend.yml": "e350d0c135ee5c48ec98406a63502ac322853bdc3b00067797da9d15aa999ecb",
+        "backend/scripts/tests-start.sh": "a89e6b4383e2cc67df0aa4407261c7405de78e9c2eb71e018a5fcd96f199b50c",
+        "backend/scripts/test.sh": "fec2f31afa79d7a32fbde58d0f2c565fe5d24521e976f76ffda4bf2009753bc3",
+        ".github/workflows/playwright.yml": "ae5f378b2595c5933380878a9b3ea6e68a5a385b469f30dab22ca9b693c20645"
+      }
+    },
+    {
+      "id": "actual",
+      "repo": "actualbudget/actual",
+      "commit": "44ac1e6ad37c1003260d7cf5f1349c84abbddfd9",
+      "tree": "d18500d9ca209f0ef0390887f4aafa3f8741b841",
+      "stack": "TS / Node",
+      "stage": "expand",
+      "reason": "Yarn 多工作区，保留已有团队指令和多条导入",
+      "regular_files": 4957,
+      "other_entries": 6,
+      "url": "https://github.com/actualbudget/actual/tree/44ac1e6ad37c1003260d7cf5f1349c84abbddfd9",
+      "evidence_sha256": {
+        "CLAUDE.md": "1322d9dc3bd296685c96cf4ddc1a63f326c9187901279d9bf4e039b56f9663da",
+        "AGENTS.md": "c76b6b7ccbf5491c6803438d3eb926551c68f8f0e8e77226f3a0a70ee1d87126",
+        "package.json": "72b5b99774f04fa150317594916f67b8cc23e075e556ce7ff50c8b241792a50c",
+        ".github/workflows/check.yml": "897355977c48c2ecdb1e2b6aea95a5b8e786daf906f98c315f5e141d1242eb50"
+      }
+    },
+    {
+      "id": "flask",
+      "repo": "pallets/flask",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "tree": "6751ab7eae06e6f97a157860470fd588920a734b",
+      "stack": "Python",
+      "stage": "expand",
+      "reason": "Web 框架，tox 矩阵和工作流过滤",
+      "regular_files": 236,
+      "other_entries": 0,
+      "url": "https://github.com/pallets/flask/tree/49943b5a94413a530761350f04e896f76e8d620e",
+      "evidence_sha256": {
+        ".github/workflows/tests.yaml": "b9e91de90c44bd4d2926296389d96e20c7105c979afbc228022c198c7b6bc51b",
+        "pyproject.toml": "4a55dd7e69bca85ecba232489bda7f89bb8620dde35e8f5eb08a92f4087d74cb"
+      }
+    },
+    {
+      "id": "django",
+      "repo": "django/django",
+      "commit": "bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+      "tree": "120c14078a6c80017d8704945426edfb28198430",
+      "stack": "Python",
+      "stage": "reserve",
+      "reason": "大型 Python 项目的专用测试入口，另有 JS 作业",
+      "regular_files": 7109,
+      "other_entries": 0,
+      "url": "https://github.com/django/django/tree/bb4be85f88aa6535bcebf2cf2f7ea5661d8b45b5",
+      "evidence_sha256": {
+        ".github/workflows/tests.yml": "34cbefb3e3cf4e2338d6cb6090eaf4a867a82de8394879e70169d8a8e475a337",
+        "tox.ini": "f0fd5ef8294fc2728f3752aceb8b3f577053e8f33a778479624850c68d1f7706"
+      }
+    },
+    {
+      "id": "paperless-ngx",
+      "repo": "paperless-ngx/paperless-ngx",
+      "commit": "f42f20110a4b49cd436f78ffdd2b9e035ba23290",
+      "tree": "8bdc8dc42340d4ca4621ff87ea291b08627569f5",
+      "stack": "混合",
+      "stage": "reserve",
+      "reason": "已有 AI 贡献限制，前后端分目录和分片检查",
+      "regular_files": 1665,
+      "other_entries": 0,
+      "url": "https://github.com/paperless-ngx/paperless-ngx/tree/f42f20110a4b49cd436f78ffdd2b9e035ba23290",
+      "evidence_sha256": {
+        "AGENTS.md": "343c8f311ca0ce223e4e41597f669e8cdcaf0ceb272961d1da6af77caa93a38f",
+        ".github/workflows/ci-backend.yml": "0cea09dfad9fe76ea48e39c044c924ea556939b3392529d7ad82a91ef4c37c45",
+        ".github/workflows/ci-frontend.yml": "a07c943d6fc80fbab217c87699c14a573abeb71bcd7722cfbcff6c8534f76ab2"
+      }
+    },
+    {
+      "id": "vite",
+      "repo": "vitejs/vite",
+      "commit": "744c1c3c6a98234674b51a081467c4c17e16337f",
+      "tree": "3b8708b5149fd708151cb8586378849ceb0f189d",
+      "stack": "TS / Node",
+      "stage": "backlog",
+      "reason": "pnpm 单测与端到端测试，首轮未覆盖的前端场景优先补这里",
+      "regular_files": 3121,
+      "other_entries": 6,
+      "url": "https://github.com/vitejs/vite/tree/744c1c3c6a98234674b51a081467c4c17e16337f"
+    },
+    {
+      "id": "pinia",
+      "repo": "vuejs/pinia",
+      "commit": "963a3cf4ec8b32ab792c4434b909b0d3afa35a43",
+      "tree": "9fe8640063d33ede4e9bea8ddddb3873b3f92024",
+      "stack": "TS / Node",
+      "stage": "backlog",
+      "reason": "类型、构建和分发包检查，后续按产物拆分",
+      "regular_files": 345,
+      "other_entries": 0,
+      "url": "https://github.com/vuejs/pinia/tree/963a3cf4ec8b32ab792c4434b909b0d3afa35a43"
+    },
+    {
+      "id": "fastify",
+      "repo": "fastify/fastify",
+      "commit": "683453c4734ec0e15e11de66d1ce659a232a9776",
+      "tree": "0a005fa7ba8ba2c85e6bcc6000f5556e0f9ceb31",
+      "stack": "TS / Node",
+      "stage": "backlog",
+      "reason": "npm 串联 lint、单元测试、类型测试，与首轮部分重复",
+      "regular_files": 404,
+      "other_entries": 0,
+      "url": "https://github.com/fastify/fastify/tree/683453c4734ec0e15e11de66d1ce659a232a9776"
+    },
+    {
+      "id": "typescript-starter",
+      "repo": "nestjs/typescript-starter",
+      "commit": "3096ee7ccefed9afab2835f903ea9ad0956d62c5",
+      "tree": "a2b9c0c0727f23935477016c4cb63ffee163cb02",
+      "stack": "TS / Node",
+      "stage": "backlog",
+      "reason": "作为小型脚手架对照，已有同类服务端样本",
+      "regular_files": 62,
+      "other_entries": 0,
+      "url": "https://github.com/nestjs/typescript-starter/tree/3096ee7ccefed9afab2835f903ea9ad0956d62c5"
+    },
+    {
+      "id": "fastapi",
+      "repo": "fastapi/fastapi",
+      "commit": "a2041abbd9a840b67d3e0567852ac548303bbdde",
+      "tree": "42e39a404e7ab611aa6bca7806583570860cb8b8",
+      "stack": "Python",
+      "stage": "backlog",
+      "reason": "独立 API 框架，首轮先考察同仓服务边界",
+      "regular_files": 3306,
+      "other_entries": 0,
+      "url": "https://github.com/fastapi/fastapi/tree/a2041abbd9a840b67d3e0567852ac548303bbdde"
+    },
+    {
+      "id": "httpx",
+      "repo": "encode/httpx",
+      "commit": "e347fb5e93b91f7cf63a575f595f33db8d90fe20",
+      "tree": "c04fdda69409a87e8218fbd46d01477f0806f13c",
+      "stack": "Python",
+      "stage": "backlog",
+      "reason": "客户端库，保留给网络和可选依赖题",
+      "regular_files": 125,
+      "other_entries": 0,
+      "url": "https://github.com/encode/httpx/tree/e347fb5e93b91f7cf63a575f595f33db8d90fe20"
+    },
+    {
+      "id": "rich",
+      "repo": "Textualize/rich",
+      "commit": "7d1483398facc2a90e7dd247cf5a355980fb2d97",
+      "tree": "53edb5b4e738eb053b70685b343a2f18d014d17f",
+      "stack": "Python",
+      "stage": "backlog",
+      "reason": "终端库，保留给输出与快照题",
+      "regular_files": 553,
+      "other_entries": 0,
+      "url": "https://github.com/Textualize/rich/tree/7d1483398facc2a90e7dd247cf5a355980fb2d97"
+    },
+    {
+      "id": "django-oscar",
+      "repo": "django-oscar/django-oscar",
+      "commit": "b2231ba8e6a8c3161515ccf4ec9e59ffc0439da5",
+      "tree": "6c2ccdcfab5fe97a62d85ddaf0d248480898180c",
+      "stack": "Python",
+      "stage": "backlog",
+      "reason": "业务应用候选，后续补数据库测试场景",
+      "regular_files": 1603,
+      "other_entries": 0,
+      "url": "https://github.com/django-oscar/django-oscar/tree/b2231ba8e6a8c3161515ccf4ec9e59ffc0439da5"
+    },
+    {
+      "id": "immich",
+      "repo": "immich-app/immich",
+      "commit": "18a49e627ffde727216f720b693f501db71f21a5",
+      "tree": "748251eae45f87cec74f01a2bb0c447fcb09413d",
+      "stack": "混合",
+      "stage": "backlog",
+      "reason": "多层规则与更多技术栈，先不把跨栈能力计入双栈验收",
+      "regular_files": 3813,
+      "other_entries": 1,
+      "url": "https://github.com/immich-app/immich/tree/18a49e627ffde727216f720b693f501db71f21a5"
+    }
+  ]
+}

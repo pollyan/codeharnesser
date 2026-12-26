@@ -17,6 +17,11 @@
 
 > **范围约定**：重启后的 MVP 范围与核心架构决策以 [design/mvp-spec.md](design/mvp-spec.md) 及 [adr/](adr/README.md)（[ADR-0001](adr/0001-mvp-skill-first-end-to-end-loop.md)、[ADR-0002](adr/0002-reuse-native-verification-and-cicd.md)）为准；`archive/legacy-adr/` 中的 39 份旧 ADR 仅作历史参考。
 
+## 维护者评测
+
+- [四仓十题操作说明](../evals/README.md)涵盖离线校准、原生故障复现、可选的真实宿主对照和逐题复查。
+- [首轮验收记录](design/evaluation-pilot-acceptance.md)列出实测范围、结果和限制。[回归工作流](../.github/workflows/regression.yml)在 PR 与推送到 main 时执行无模型检查。
+
 ## 行业调研与向导配方
 
 调研记录保留当时的来源和备选方案。向导运行时只读当前任务需要的配方，具体采纳范围以规格和 ADR 为准。

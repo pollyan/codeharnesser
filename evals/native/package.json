@@ -1,0 +1,1 @@
+{"name":"native-preflight","version":"1.0.0","private":true,"dependencies":{"tsx":"4.23.15","@sindresorhus/tsconfig":"8.1.0","p-defer":"4.0.1","time-span":"5.1.0","random-int":"3.1.0","delay":"7.0.0"}}
