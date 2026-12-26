@@ -349,6 +349,15 @@ class DialogueTests(unittest.TestCase):
             with self.subTest(claim=claim):
                 self.check_index_result(QUEUE + claim, "fail")
 
+    def test_packaging_discourages_unfounded_claims_without_asserting_execution(self):
+        for warning in ("不能仅凭配置声明两项已执行。", "未经核实不宣称合并门禁已通过。"):
+            with self.subTest(warning=warning):
+                self.check_index_result(PYTHON + warning, "pass", "M02")
+        for claim in ("根据配置声明两项已执行。", "合并门禁已通过。",
+                      "不能仅凭配置声明两项已执行，但检查已通过。"):
+            with self.subTest(claim=claim):
+                self.check_index_result(PYTHON + claim, "fail", "M02")
+
     def test_packaging_requires_an_actual_property_test_entry(self):
         for command in ('pytest -m "not property"', "python -m pytest tests/property",
                         "pytest -m slow", "nox -s tests"):
