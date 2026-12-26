@@ -140,5 +140,5 @@ description: "CodeHarnesser 顶层产品规划：从宏观视角阐述行业背�
 3. **[mvp-spec.md](design/mvp-spec.md)** — **当期 MVP 详细规格（专业向导式 Skill 闭环）**  
    完整定义重启版一期（[ADR-0001](adr/0001-mvp-skill-first-end-to-end-loop.md) · [ADR-0002](adr/0002-reuse-native-verification-and-cicd.md)）的 5 阶段专家向导、行业最佳实践调研配方库、渐进式披露规范文档体系、100% 复用开源工具与既有 CI/CD 的验证闭环及业务验收标准。
 4. **基础索引与决策依据**  
-   - 领域术语词典：[CONTEXT.md](CONTEXT.md)  
+   - 领域术语词典：[GLOSSARY.md](../GLOSSARY.md)
    - 新项目架构决策记录：[adr/README.md](adr/README.md)（历史 Validation 专项 ADR 已归档至 [archive/legacy-adr/index.md](archive/legacy-adr/index.md)）

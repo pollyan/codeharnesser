@@ -1,0 +1,4 @@
+interface:
+  display_name: "CodeHarnesser"
+  short_description: "从仓库证据出发，和团队一起制定 AI 编码指南、风险边界与验证约定"
+  default_prompt: "用 $codeharnesser 检查当前仓库，先只读核对项目结构、已有规则与 CI，再逐步讨论要保留和补齐的内容。"
