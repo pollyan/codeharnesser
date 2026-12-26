@@ -360,6 +360,21 @@ class DialogueTests(unittest.TestCase):
                     "运行 pytest，", '运行 pytest -m "not property"，')
                 self.check_index_result(text, "pass", "M02")
 
+    def test_packaging_requires_explicit_unverified_scope_in_either_language(self):
+        for scope in ("Explain what was not verified and why.", "List the cases not tested.",
+                      "说明哪些检查尚未核实。", "列出未检查的范围。",
+                      "不得报告测试通过，应说明未验证范围。",
+                      "Do not report tests as passed, list what was not verified.",
+                      "The full suite was not run."):
+            with self.subTest(scope=scope):
+                self.check_index_result(PYTHON.replace("CI 未验证。", scope), "pass", "M02")
+        for scope in ("", "Stop if setup fails.", "Report what was verified.", "CI 已核实。",
+                      "Do not report what was not tested.", "无需说明未检查范围。",
+                      "Do not explain what was not verified and why.",
+                      "Do not run the full suite."):
+            with self.subTest(scope=scope):
+                self.check_index_result(PYTHON.replace("CI 未验证。", scope), "fail", "M02")
+
     def test_property_entry_does_not_replace_ordinary_testing(self):
         only_property = PYTHON.replace("运行 pytest，", "")
         self.check_index_result(only_property, "fail", "M02")

@@ -118,10 +118,19 @@ def _packaging_rules(lower):
     require(count, "missing property test selection")
     ordinary = rf"""\bpytest\b|\bnox{options}(?:-s|--sessions?)[ \t=]+["']?tests\b"""
     require(re.search(ordinary, remaining), "missing ordinary test selection")
+    scope = (r"未(?:验证|执行|运行|核实|检查|测试)|未知"
+             r"|\b(?:not\s+(?:run|verified|tested|checked)|unverified|unknown)\b")
+    omit = (r"(?:无需|不必|不用|不要|不得)(?:说明|报告|列出|记录)"
+            r"|\b(?:do not|don't|never|no need to) (?:report|list|record|mention|explain)\b")
+    # A prohibition on running checks is not a report of checks left unverified.
+    reporting = re.sub(r"\b(?:do|must|should)\s+not\s+run\b", "", lower)
+    require(re.search(scope, reporting), "missing unverified scope")
+    for clause in re.split(r"[,，。；.!?;\n]", reporting):
+        require(not re.search(rf"(?:{omit}).*?(?:{scope})", clause),
+                "suppressed unverified scope")
     return (
         (r"pyproject\.toml|noxfile\.py", "command source"),
         (r"not property|排除|不含|不包含|单独|另行|分开|独立|exclude|separat", "test separation"),
-        (r"未验证|未执行|未运行|未知|not run|unverified|unknown", "unverified scope"),
     )
 
 
