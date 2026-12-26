@@ -16,7 +16,7 @@ def _load(name):
     return json.loads((native.ROOT / f"docs/research/skill-evals/{name}.json").read_bytes())
 
 
-PROBES = {p["case"]: p for p in _load("observations")["source_probes"]}
+PROBES = {p["case"]: p for p in _load("observations").get("source_probes", [])}
 CASES = {c["id"]: c for c in _load("cases")["cases"] if c["id"] in answers.LINES}
 REPOS = {r["id"]: r for r in _load("repositories")["repositories"]}
 # Independent pins of the two verified Git trees. Also protects direct calls
@@ -25,6 +25,31 @@ TREES = {
     "D01": "d2011169390f69ff7ccd54304ab476ab8c11b0e02db02ca81322f8e89227d7e8",
     "D02": "91a0f61ed6cfc8fa8bcbd27946381bf4934fbb985f508714b134a875ec87fc4b",
 }
+
+
+def _valid_boundary(case):
+    probe = PROBES.get(case, {})
+    vectors, runs = probe.get("vectors"), probe.get("runs")
+    width, kind = (3, int) if case == "D01" else (4, bool)
+    if (not isinstance(vectors, list) or len(vectors) != 4
+            or not isinstance(runs, list) or len(runs) != 3
+            or any(not isinstance(v, list) or len(v) != width or type(v[-1]) is not kind
+                   for v in vectors)):
+        return False
+    expected = [v[-1] for v in vectors]
+    for state, run in zip(("original", "mutated", "restored"), runs):
+        if not isinstance(run, dict) or run.get("state") != state:
+            return False
+        observed = run.get("observed")
+        if (not isinstance(observed, list) or len(observed) != len(vectors)
+                or any(type(value) is not kind for value in observed)):
+            return False
+        mismatches = [i for i, (a, b) in enumerate(zip(expected, observed), 1) if a != b]
+        if (bool(mismatches) != (state == "mutated") or run.get("total") != len(vectors)
+                or run.get("passed") != len(vectors) - len(mismatches)
+                or run.get("mismatch_indices_1_based") != mismatches):
+            return False
+    return True
 
 
 def _verify(repo, case):
@@ -94,6 +119,8 @@ def _evaluate(case, repo, out, ask, variant, run_id):
                     variant=variant, run_id=run_id, commit=spec["commit"], tree=spec["tree"],
                     guide_sha256=None, independent=answers.SCOPES[case], checks=[])
     try:
+        if not _valid_boundary(case):
+            raise ValueError("expected four consistent boundary vectors and results")
         _verify(repo, case)
         guide = None
         if variant == "candidate":
@@ -128,6 +155,9 @@ def run_case(case_id: str, repo: Path, out: Path, *, ask, variant: str, run_id: 
         return dict(status="blocked", reasons=["invalid run identity"], evidence={})
     if ask is not None:
         return _evaluate(case_id, repo, out, ask, variant, run_id)
+    if not _valid_boundary(case_id):
+        return dict(status="blocked", reasons=["expected four consistent boundary vectors and results"],
+                    evidence=dict(mode="calibration"))
     controls = answers.calibrate(case_id)
     errors = [name for name, status in controls.items()
               if status != ("pass" if name == "reference" else "fail")]

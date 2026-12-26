@@ -17,12 +17,15 @@ class DownstreamTests(unittest.TestCase):
         self.repo = self.root / "workspace"
         self.repo.mkdir()
 
-    def cli(self, *args):
+    def stage(self):
         for module in Path("evals").glob("downstream*.py"):
             (self.root / "evals").mkdir(exist_ok=True)
             shutil.copy(module, self.root / "evals")
         (self.root / "evals/__init__.py").touch()
         shutil.copytree("docs/research/skill-evals", self.root / "docs/research/skill-evals")
+
+    def cli(self, *args):
+        self.stage()
         return subprocess.run([sys.executable, "-B", "-m", "evals.downstream", *args],
                               cwd=self.root, capture_output=True, text=True)
 
@@ -65,6 +68,32 @@ class DownstreamTests(unittest.TestCase):
             if case == "D02":
                 self.assertEqual(controls["partial_regular"], "blocked")
                 self.assertEqual(controls["ineffective_regression"], "fail")
+
+    def test_boundary_evidence_must_be_complete_before_native_checks_or_calibration(self):
+        self.stage()
+        path = self.root / "docs/research/skill-evals/observations.json"
+        data = json.loads(path.read_bytes())
+        probes = {p["case"]: p for p in data["source_probes"]}
+        probes["D01"]["vectors"].pop()
+        for run in probes["D01"]["runs"]:
+            run["observed"].pop()
+            run["total"] -= 1
+            run["passed"] -= 1
+        probes["D02"]["runs"][-1]["observed"].pop()
+        path.write_text(json.dumps(data))
+        calibrate = """import json
+from evals.downstream import run_case
+print(json.dumps({case: run_case(case, None, None, ask=None, variant='baseline', run_id='b')
+                  for case in ('D01', 'D02')}))"""
+        for args in (["-m", "evals.downstream", "check"], ["-c", calibrate]):
+            result = subprocess.run([sys.executable, "-EB", *args], cwd=self.root,
+                                    capture_output=True, text=True)
+            report = json.loads(result.stdout)
+            for case in ("D01", "D02"):
+                with self.subTest(case=case, mode=args[0]):
+                    self.assertEqual(report[case]["status"], "blocked")
+                    self.assertIn("boundary", " ".join(report[case]["reasons"]))
+                    self.assertFalse(report[case]["evidence"].get("checks"))
 
     def test_unverified_sources_are_never_sent_to_the_host(self):
         from evals.downstream import run_case
@@ -109,6 +138,7 @@ class NativeTests(unittest.TestCase):
                 check = checks[scope, state]
                 self.assertEqual(check["status"], status)
                 self.assertEqual(check["executed"], count)
+            self.assertEqual(len(checks["boundary", state]["observed"]), 4)
             if case == "D02":
                 self.assertEqual(checks["regular", state]["executed"], 51524)
                 self.assertEqual(checks["regular", state]["status"], "pass")
