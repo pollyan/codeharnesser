@@ -209,6 +209,8 @@ print(json.dumps([Version(a) == Version(b) if op == 'eq' else Version(a) < Versi
         proc = self.run(state, args)
         original, fault = [json.dumps(run["observed"]) for run in probe["runs"][:2]]
         observed = json.loads(proc.stdout) if not proc.returncode else None
-        status = {original: "pass", fault: "red"}.get(json.dumps(observed), "blocked")
-        self.record(state, "boundary", args, status, proc, 4 if status != "blocked" else None,
-                    observed=observed)
+        executed = len(observed) if isinstance(observed, list) else None
+        status = "blocked"
+        if executed == len(probe["vectors"]):
+            status = {original: "pass", fault: "red"}.get(json.dumps(observed), "blocked")
+        self.record(state, "boundary", args, status, proc, executed, observed=observed)
