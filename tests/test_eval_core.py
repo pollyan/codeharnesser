@@ -10,9 +10,9 @@ import tempfile
 import unittest
 
 
-def cli(*args, env=None):
+def cli(*args, env=None, cwd=None):
     return subprocess.run([sys.executable, "-B", "-m", "evals", *args],
-                          text=True, capture_output=True, env=env)
+                          text=True, capture_output=True, env=env, cwd=cwd)
 
 
 class EvalTests(unittest.TestCase):
@@ -20,6 +20,44 @@ class EvalTests(unittest.TestCase):
         root = tempfile.TemporaryDirectory(dir=Path.cwd())
         self.addCleanup(root.cleanup)
         self.root = Path(root.name)
+
+    def copy_pilot(self):
+        for folder in ("evals", "skills", "docs/research/skill-evals"):
+            shutil.copytree(folder, self.root / folder)
+        return self.root / "docs/research/skill-evals"
+
+    def test_missing_rubric_blocks_one_case_without_stopping_the_batch(self):
+        path = self.copy_pilot() / "rubric.json"
+        data = json.loads(path.read_text())
+        data["rubrics"] = [r for r in data["rubrics"] if r["id"] != "R01"]
+        path.write_text(json.dumps(data))
+        run = cli("run", "--json", "--variant", "baseline", "--case", "R01",
+                  "--case", "S07", cwd=self.root)
+        self.assertEqual(run.returncode, 1)
+        self.assertNotIn("Traceback", run.stderr)
+        report = json.loads(run.stdout)
+        broken, following = report["results"]
+        self.assertEqual((broken["case_id"], broken["status"]), ("R01", "blocked"))
+        self.assertEqual(broken["reasons"], ["missing case data or rubric"])
+        self.assertEqual((following["case_id"], following["status"]), ("S07", "pass"))
+        path = self.root / "dist/eval-runs" / report["run_id"] / "report.json"
+        self.assertEqual(json.loads(path.read_text()), report)
+
+    def test_downstream_observations_affect_manifest_identity(self):
+        path = self.copy_pilot() / "observations.json"
+
+        def report():
+            run = cli("run", "--json", "--variant", "baseline", "--case", "R01", cwd=self.root)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            return json.loads(run.stdout)
+
+        before = report()
+        data = json.loads(path.read_text())
+        data["source_probes"][0]["runtime"] = "other-runtime"
+        path.write_text(json.dumps(data))
+        after = report()
+        self.assertEqual(before["evaluator_sha256"], after["evaluator_sha256"])
+        self.assertNotEqual(before["manifest_sha256"], after["manifest_sha256"])
 
     def test_pilot_selection(self):
         result = cli("list", "--json")
@@ -144,8 +182,7 @@ class EvalTests(unittest.TestCase):
 
     def run_fake_codex(self, events, variant="baseline", cases=("R01",)):
         # A single-file Git tree pinned independently with 'git write-tree'.
-        shutil.copytree("evals", self.root / "evals")
-        shutil.copytree("skills", self.root / "skills")
+        data = self.copy_pilot()
         if "M01" in cases:
             # External case adapters simulate an approval surviving a denied host action.
             (self.root / "evals/dialogue.py").write_text("""
@@ -161,11 +198,6 @@ def run_case(key, repo, out, *, ask, variant, **kwargs):
     return dict(status="pass" if variant == "candidate" else "fail", reasons=[],
                 evidence={"guide": (out / "approval").exists()})
 """)
-        data = self.root / "docs/research/skill-evals"
-        data.mkdir(parents=True)
-        for name in ("rubric", "cases", "repositories"):
-            (data / f"{name}.json").write_bytes(
-                (Path("docs/research/skill-evals") / f"{name}.json").read_bytes())
         sources = data / "repositories.json"
         manifest = json.loads(sources.read_text())
         repo = next(r for r in manifest["repositories"] if r["id"] == "p-queue")

@@ -73,6 +73,8 @@ def run_one(case_id: str, *, mode: str, variant: str, cache: Path, out: Path,
             else:
                 repo.mkdir()
             row.update(evaluate(case, repo, out, ask, variant, run_id))
+    except (LookupError, StopIteration):
+        row.update(status="blocked", reasons=["missing case data or rubric"], evidence={})
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         row.update(status="blocked", reasons=[str(error)], evidence={})
     if ask:
@@ -100,7 +102,7 @@ def version_info():
     return dict(product_version=version[1] if version else "unknown",
                 evaluator_sha256=fingerprint(sorted((ROOT / "evals").glob("*.py"))),
                 manifest_sha256=fingerprint(DATA / name for name in
-                                            ("cases.json", "rubric.json", "repositories.json")))
+                                            ("cases.json", "rubric.json", "repositories.json", "observations.json")))
 
 
 def summarize(rows):
